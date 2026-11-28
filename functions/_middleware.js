@@ -1,5 +1,5 @@
-// Password-protects the whole site: mattmicallef.com, dev.mattmicallef.com and the pages.dev addresses.
-// www.mattmicallef.com redirects to mattmicallef.com.
+// Password-protects the whole site: photo.mattmicallef.com and the photo-mattmicallef.pages.dev addresses.
+// (The www redirect below is left over from the portfolio site and never fires here.)
 //
 // Visitors see a single password field, styled like the site. The right password sets a cookie,
 // so they stay unlocked on that browser for 30 days.
