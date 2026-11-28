@@ -377,7 +377,7 @@ if (contactForm) {
     return errors;
   };
   const showErrors = errors => {
-    const order = ['school', 'name', 'email', 'message'];
+    const order = ['name', 'school', 'email', 'message'];
     order.forEach(n => setError(n, errors[n]));
     const first = order.find(n => errors[n]);
     if (first) contactForm.querySelector(`[name="${first}"]`).focus();
