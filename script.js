@@ -711,3 +711,29 @@ if ('IntersectionObserver' in window && !calm) {
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('video.reel').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 }
+
+// ---------- "Call us": the number isn't in the page; it's fetched from /api/phone only when pressed ----------
+// Phones go straight to the dialler; on a computer the button shows the number instead.
+const callBtns = document.querySelectorAll('[data-call]');
+if (callBtns.length) {
+  let phone = null;
+  const canDial = matchMedia('(pointer: coarse)').matches;
+  const reveal = () => callBtns.forEach(btn => {
+    btn.textContent = phone.display;
+    btn.classList.add('is-revealed');
+    btn.setAttribute('aria-label', `Call ${phone.display}`);
+  });
+  callBtns.forEach(btn => btn.addEventListener('click', async () => {
+    if (!phone) {
+      try {
+        const res = await fetch('/api/phone', { method: 'POST', headers: { Accept: 'application/json' } });
+        const data = await res.json();
+        if (data.ok) phone = data;
+      } catch {}
+      if (!phone) { location.hash = 'enquire'; return; }   // no number set up yet: send them to the form
+      reveal();
+      if (!canDial) return;   // first click on a computer just shows the number
+    }
+    location.href = 'tel:' + phone.tel;
+  }));
+}

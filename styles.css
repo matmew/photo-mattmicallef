@@ -1560,3 +1560,14 @@ body { transition: opacity 1s ease; }
   .hero-sub { font-size: 1.15rem; }
   .hero-mosaic { margin-top: 2.5rem; height: min(72vh, 58vw); }
 }
+
+/* "Call us": outlined button. The number is fetched from /api/phone only when pressed (script.js). */
+.btn-ghost { color: var(--text); background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; border: 0; cursor: pointer; font: inherit; font-family: var(--heading); font-size: 1.05rem; font-weight: 500; }
+.btn-ghost-light { color: var(--on-accent); }
+.btn-ghost.is-revealed { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+@media (hover: hover) {
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .btn-ghost-light:hover { background: var(--on-accent); color: var(--ink); }
+}
+.enquire-call { margin-top: 2rem; }
+.enquire-call + .email-alt { margin-top: 1.5rem; }

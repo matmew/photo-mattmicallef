@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=200">
+  <link rel="stylesheet" href="styles.css?v=201">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -65,7 +65,7 @@
           <p class="hero-sub">Events, headshots and large group photos, shot by someone who knows schools and delivered fast.</p>
           <div class="cta-row">
             <a href="#enquire" class="btn">Book a shoot <span aria-hidden="true">→</span></a>
-            <a href="#events" class="link-arrow">See the work <span aria-hidden="true">↓</span></a>
+            <button type="button" class="btn btn-ghost call-btn" data-call>Call us</button>
           </div>
         </div>
       </div>
@@ -325,7 +325,10 @@
     <section class="cta-band band-accent" aria-label="Book a shoot">
       <div class="zone-visual cta-band-inner">
         <h2>Got an event coming up?</h2>
-        <a href="#enquire" class="btn btn-light">Check availability <span aria-hidden="true">→</span></a>
+        <div class="cta-row">
+          <a href="#enquire" class="btn btn-light">Check availability <span aria-hidden="true">→</span></a>
+          <button type="button" class="btn btn-ghost btn-ghost-light call-btn" data-call>Call us</button>
+        </div>
       </div>
     </section>
 
@@ -471,6 +474,7 @@
           <h2>Let’s plan your <em>next shoot.</em></h2>
           <p class="enquire-sub">Tell me what’s coming up. I’ll come back with availability and a quote.</p>
           <p class="enquire-note">Working with Children Check · Greater Melbourne</p>
+          <div class="cta-row enquire-call"><button type="button" class="btn btn-ghost btn-ghost-light call-btn" data-call>Call us</button></div>
           <p class="email-alt"><span>Or email</span> <a class="email" href="mailto:hello@mattmicallef.com">hello@mattmicallef.com</a></p>
         </div>
 
@@ -559,6 +563,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=100"></script>
+  <script src="script.js?v=101"></script>
 </body>
 </html>
