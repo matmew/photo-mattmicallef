@@ -13,8 +13,8 @@
 :root {
   --paper: #f3f1ec;
   --ink: #121211;
-  --accent: #2555e8;            /* hero colour: numbers, hovers, cursor, about band */
-  --on-accent: #f3f1ec;         /* text on the accent (dark ink fails contrast on this blue) */
+  --accent: #e8590c;            /* the site orange: buttons, emphasis, numbers, hovers */
+  --on-accent: #121211;         /* text on the orange: ink (paper fails contrast on orange) */
 
   --bg: var(--paper);
   --text: var(--ink);
@@ -168,7 +168,7 @@ h1 em, h2 em, .lead em, .statement em, .pull em {
   html .series { scroll-margin-top: 92px; }   /* "html" so it beats the base .series rule further down */
 }
 .site-header.scrolled { border-bottom-color: #dcd8d0; }
-/* Logo: Matt's signature (images/signature.png, transparent, in the hero blue) */
+/* Logo: a text wordmark for now (.logo-text, near the end of this file); images/signature.png is no longer used */
 .logo {
   min-height: var(--tap);
   display: flex;
@@ -1459,7 +1459,7 @@ body { transition: opacity 1s ease; }
 .enquire-intro h2 { margin-top: .9rem; }
 .enquire-sub { margin: 1.25rem 0 0; font-size: 1.15rem; line-height: 1.45; color: var(--soft); max-width: 30ch; }
 .enquire .email-alt { margin-top: 2rem; }
-.enquire h2 em { color: #7d9bff; }   /* the site blue, lifted so it reads on black */
+.enquire h2 em { color: var(--accent); }
 @media (min-width: 900px) {
   .enquire-grid { grid-template-columns: 5fr 7fr; column-gap: clamp(3rem, 6vw, 7rem); align-items: start; }
   .enquire-intro { position: sticky; top: 7rem; }
@@ -1543,3 +1543,30 @@ body { transition: opacity 1s ease; }
 }
 .enquire-call { margin-top: 2rem; }
 .enquire-call + .email-alt { margin-top: 1.5rem; }
+
+/* Placeholder logo: text wordmark (replaces the handwritten signature until there's a business logo) */
+.logo-text {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo-dot { display: inline-block; width: .28em; height: .28em; margin-left: .08em; border-radius: 50%; background: var(--accent); }
+@media (min-width: 900px) { .logo-text { font-size: 1.4rem; } }
+
+/* ---------- Orange theme fixes: ink text on orange, so hovers and dark-band buttons need their own colours ---------- */
+.band-accent { --muted: rgba(18,18,17,.7); --line: rgba(18,18,17,.25); }
+.btn-light { color: var(--ink); background: var(--paper); }
+.enquire .btn-ghost-light { color: var(--paper); }
+.enquire .send { color: var(--ink); background: var(--accent); }
+.chip input:focus-visible + span { outline-color: var(--text); }
+@media (hover: hover) {
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-light:hover { background: var(--ink); color: var(--paper); }
+  .enquire .btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
+  .enquire .send:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
+}

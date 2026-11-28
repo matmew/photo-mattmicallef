@@ -113,7 +113,7 @@ export function onRequest() {
 
 // ---------- The email you receive ----------
 // Email apps ignore most modern CSS, so this is table-based with inline styles and system fonts.
-// Colours match the site: paper #f3f1ec, ink #121211, blue #2555e8.
+// Colours match the site: paper #f3f1ec, ink #121211, blue #e8590c.
 function buildEmail({ name, email, message, school, role, phone, date, services, host, when }) {
   const firstName = name.split(' ')[0];
   const subject = `New enquiry: ${school}${services.length ? ' · ' + services.join(', ') : ''}`;
@@ -153,17 +153,17 @@ function buildEmail({ name, email, message, school, role, phone, date, services,
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
     <tr><td style="padding:0 4px 24px;font-family:${font};font-size:17px;font-weight:600;letter-spacing:-0.2px;color:#121211;">
-      Matt Micallef<span style="color:#2555e8;">&#9679;</span>
+      Matt Micallef<span style="color:#e8590c;">&#9679;</span>
     </td></tr>
     <tr><td style="background:#ffffff;border-radius:14px;padding:32px 32px 28px;">
       <p style="margin:0 0 6px;${label}">New enquiry</p>
       <p style="margin:0 0 4px;font-family:${font};font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-0.5px;color:#121211;">${esc(name)}</p>
-      <p style="margin:0 0 24px;font-family:${font};font-size:15px;"><a href="mailto:${esc(email)}" style="color:#2555e8;text-decoration:none;">${esc(email)}</a></p>
+      <p style="margin:0 0 24px;font-family:${font};font-size:15px;"><a href="mailto:${esc(email)}" style="color:#e8590c;text-decoration:none;">${esc(email)}</a></p>
       <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">${details.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;vertical-align:top;${label}">${esc(k)}</td><td style="padding:4px 0;font-family:${font};font-size:15px;color:#121211;">${esc(v)}</td></tr>`).join('')}</table>
       <p style="margin:0 0 10px;${label}">Message</p>
-      <p style="margin:0 0 28px;padding:0 0 0 16px;border-left:3px solid #2555e8;font-family:${font};font-size:16px;line-height:1.6;color:#3a3835;">${messageHtml}</p>
+      <p style="margin:0 0 28px;padding:0 0 0 16px;border-left:3px solid #e8590c;font-family:${font};font-size:16px;line-height:1.6;color:#3a3835;">${messageHtml}</p>
       <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-        <td style="background:#2555e8;border-radius:999px;">
+        <td style="background:#e8590c;border-radius:999px;">
           <a href="${replyHref}" style="display:inline-block;padding:13px 26px;font-family:${font};font-size:15px;font-weight:600;color:#f3f1ec;text-decoration:none;">Reply to ${esc(firstName)} &#8594;</a>
         </td>
       </tr></table>
