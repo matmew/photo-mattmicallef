@@ -370,18 +370,20 @@ if (contactForm) {
   const validate = () => {
     const v = n => contactForm.querySelector(`[name="${n}"]`).value.trim();
     const errors = {};
+    if (!v('school')) errors.school = 'Please add your school.';
     if (!v('name')) errors.name = 'Please add your name.';
     if (!EMAIL_RE.test(v('email'))) errors.email = 'Please check your email address.';
     if (v('message').length < 10) errors.message = 'Please write a little more.';
     return errors;
   };
   const showErrors = errors => {
-    ['name', 'email', 'message'].forEach(n => setError(n, errors[n]));
-    const first = ['name', 'email', 'message'].find(n => errors[n]);
+    const order = ['school', 'name', 'email', 'message'];
+    order.forEach(n => setError(n, errors[n]));
+    const first = order.find(n => errors[n]);
     if (first) contactForm.querySelector(`[name="${first}"]`).focus();
   };
 
-  contactForm.querySelectorAll('input, textarea').forEach(el =>
+  contactForm.querySelectorAll('.field:not(.choices) input, textarea').forEach(el =>
     el.addEventListener('input', () => { if (el.closest('.field.has-error')) setError(el.name, ''); }));
 
   contactForm.addEventListener('submit', async e => {
@@ -405,7 +407,7 @@ if (contactForm) {
         const done = document.createElement('div');
         done.className = 'form-done';
         done.tabIndex = -1;
-        done.innerHTML = '<h3></h3><p>Got it. I’ll reply soon.</p>';
+        done.innerHTML = '<h3></h3><p>Got it. I’ll be in touch soon with availability and a quote.</p>';
         done.querySelector('h3').textContent = `Thanks, ${firstName}.`;
         contactForm.replaceWith(done);
         done.focus();
@@ -414,7 +416,7 @@ if (contactForm) {
       if (data.fields) showErrors(data.fields);
       let msg = data.error || 'Something went wrong sending that. Please try again.';
       // On the dev/preview sites, show what actually happened so problems can be diagnosed
-      const isLive = /^(www\.)?mattmicallef\.com$/.test(location.hostname);
+      const isLive = location.hostname === 'photo.mattmicallef.com';
       if (!isLive) {
         const type = (res.headers.get('Content-Type') || 'none').split(';')[0];
         msg += ` [${res.status} ${data.code || type}${data.detail ? ': ' + data.detail : ''}]`;

@@ -7,7 +7,7 @@
 //   TURNSTILE_SECRET  (secret, required on the live site)  Turnstile widget's secret key
 //   CONTACT_TO        (optional)  where messages are delivered. Default: hello@mattmicallef.com
 //   CONTACT_FROM      (optional)  sender, must be on your verified Resend domain.
-//                                 Default: Matt Micallef website <website@mattmicallef.com>
+//                                 Default: Matt Micallef Photography <website@mattmicallef.com>
 //
 // Spam protection, in order: hidden honeypot field, "filled in too fast" check, Turnstile.
 
@@ -15,7 +15,8 @@
 // (502, 503, ...) with its own generic error, which hides the real reason from the form.
 const FAIL = 200;
 
-const LIMITS = { name: 100, email: 200, message: 5000 };
+const LIMITS = { name: 100, email: 200, message: 5000, school: 150, role: 100, phone: 40, date: 100 };
+const SERVICES = ['Event', 'Headshots', 'Student portraits', 'Large group', 'Something else'];
 const MIN_FILL_MS = 3000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 
@@ -24,7 +25,7 @@ export async function onRequestPost(context) {
     return await handle(context);
   } catch (err) {
     // Never let a crash turn into Cloudflare's HTML error page: answer in JSON, and log it
-    // (Cloudflare dashboard > my-website > Deployments > deployment > Functions > Real-time logs).
+    // (Cloudflare dashboard > photo-mattmicallef > Deployments > deployment > Functions > Real-time logs).
     console.log('contact form crashed', err && err.stack ? err.stack : String(err));
     return json(FAIL, {
       ok: false,
@@ -39,7 +40,7 @@ async function handle({ request, env }) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const reply = (status, body) => wantsJson
     ? json(status, body)
-    : Response.redirect(new URL(body.ok ? '/?sent=1#contact' : '/?sent=0#contact', request.url).toString(), 303);
+    : Response.redirect(new URL(body.ok ? '/?sent=1#enquire' : '/?sent=0#enquire', request.url).toString(), 303);
 
   let form;
   try {
@@ -51,6 +52,11 @@ async function handle({ request, env }) {
   const name = clean(form.get('name'), LIMITS.name);
   const email = clean(form.get('email'), LIMITS.email);
   const message = clean(form.get('message'), LIMITS.message, true);
+  const school = clean(form.get('school'), LIMITS.school);
+  const role = clean(form.get('role'), LIMITS.role);
+  const phone = clean(form.get('phone'), LIMITS.phone);
+  const date = clean(form.get('date'), LIMITS.date);
+  const services = form.getAll('services').map(v => String(v)).filter(v => SERVICES.includes(v));
   const honeypot = String(form.get('company') || '');
   const startedAt = Number(form.get('t') || 0);
 
@@ -59,6 +65,7 @@ async function handle({ request, env }) {
   if (startedAt && Date.now() - startedAt < MIN_FILL_MS) return reply(200, { ok: true });
 
   const errors = {};
+  if (!school) errors.school = 'Please add your school.';
   if (!name) errors.name = 'Please add your name.';
   if (!EMAIL_RE.test(email)) errors.email = 'Please check your email address.';
   if (message.length < 10) errors.message = 'Please write a little more.';
@@ -74,9 +81,9 @@ async function handle({ request, env }) {
   }
 
   const to = env.CONTACT_TO || 'hello@mattmicallef.com';
-  const from = env.CONTACT_FROM || 'Matt Micallef website <website@mattmicallef.com>';
+  const from = env.CONTACT_FROM || 'Matt Micallef Photography <website@mattmicallef.com>';
   const host = new URL(request.url).host;
-  const { subject, text, html } = buildEmail({ name, email, message, host, when: melbourneTime() });
+  const { subject, text, html } = buildEmail({ name, email, message, school, role, phone, date, services, host, when: melbourneTime() });
 
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -107,10 +114,17 @@ export function onRequest() {
 // ---------- The email you receive ----------
 // Email apps ignore most modern CSS, so this is table-based with inline styles and system fonts.
 // Colours match the site: paper #f3f1ec, ink #121211, blue #2555e8.
-function buildEmail({ name, email, message, host, when }) {
+function buildEmail({ name, email, message, school, role, phone, date, services, host, when }) {
   const firstName = name.split(' ')[0];
-  const subject = `New enquiry from ${name}`;
-  const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Re: your message to Matt Micallef')}`;
+  const subject = `New enquiry: ${school}${services.length ? ' · ' + services.join(', ') : ''}`;
+  const details = [
+    ['School', school],
+    ['Role', role],
+    ['Phone', phone],
+    ['Needs', services.join(', ')],
+    ['When', date],
+  ].filter(([, v]) => v);
+  const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Re: your photography enquiry')}`;
   const preview = message.replace(/\s+/g, ' ').slice(0, 110);
   const font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
   const label = `font-family:${font};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6d6a64;`;
@@ -119,8 +133,9 @@ function buildEmail({ name, email, message, host, when }) {
   const text = [
     `New enquiry from the website`,
     ``,
-    `Name:  ${name}`,
-    `Email: ${email}`,
+    `Name:   ${name}`,
+    `Email:  ${email}`,
+    ...details.map(([k, v]) => `${(k + ':').padEnd(7)} ${v}`),
     ``,
     message,
     ``,
@@ -143,7 +158,8 @@ function buildEmail({ name, email, message, host, when }) {
     <tr><td style="background:#ffffff;border-radius:14px;padding:32px 32px 28px;">
       <p style="margin:0 0 6px;${label}">New enquiry</p>
       <p style="margin:0 0 4px;font-family:${font};font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-0.5px;color:#121211;">${esc(name)}</p>
-      <p style="margin:0 0 28px;font-family:${font};font-size:15px;"><a href="mailto:${esc(email)}" style="color:#2555e8;text-decoration:none;">${esc(email)}</a></p>
+      <p style="margin:0 0 24px;font-family:${font};font-size:15px;"><a href="mailto:${esc(email)}" style="color:#2555e8;text-decoration:none;">${esc(email)}</a></p>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">${details.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;vertical-align:top;${label}">${esc(k)}</td><td style="padding:4px 0;font-family:${font};font-size:15px;color:#121211;">${esc(v)}</td></tr>`).join('')}</table>
       <p style="margin:0 0 10px;${label}">Message</p>
       <p style="margin:0 0 28px;padding:0 0 0 16px;border-left:3px solid #2555e8;font-family:${font};font-size:16px;line-height:1.6;color:#3a3835;">${messageHtml}</p>
       <table role="presentation" cellpadding="0" cellspacing="0"><tr>

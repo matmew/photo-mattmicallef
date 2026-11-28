@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Matt Micallef · Marketing &amp; Design</title>
-  <meta name="description" content="Matt Micallef: marketing manager with a graphic design background, based in Melbourne.">
+  <title>Matt Micallef · School Photography, Melbourne</title>
+  <meta name="description" content="Event, headshot and large group photography for schools across Greater Melbourne. Working with Children Check, available at short notice, photos delivered fast.">
   <meta name="theme-color" content="#f3f1ec">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Link previews (LinkedIn, Messages, Slack, email). Image URLs must be absolute and publicly reachable. -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Matt Micallef">
-  <meta property="og:title" content="Matt Micallef · Marketing &amp; Design">
-  <meta property="og:description" content="Creatively driven. Brand-conscious. Multidisciplinary. Design-focused marketing professional helping teams think big, achieve more and make their message travel further.">
-  <meta property="og:url" content="https://mattmicallef.com/">
-  <meta property="og:image" content="https://mattmicallef.com/images/og.png">
+  <meta property="og:site_name" content="Matt Micallef Photography">
+  <meta property="og:title" content="Matt Micallef · School Photography, Melbourne">
+  <meta property="og:description" content="Event, headshot and large group photography for schools across Greater Melbourne.">
+  <meta property="og:url" content="https://photo.mattmicallef.com/">
+  <meta property="og:image" content="https://photo.mattmicallef.com/images/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Matt Micallef. Creatively driven. Brand-conscious. Multidisciplinary.">
+  <meta property="og:image:alt" content="Students in yellow house shirts pulling hard in a tug of war">
   <meta property="og:locale" content="en_AU">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=128">
+  <link rel="stylesheet" href="styles.css?v=200">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -35,184 +35,67 @@
 <body>
 
   <!--
-    LAYOUT SYSTEM. Every section is built from two kinds of zone.
-
-    TEXT ZONE    <div class="zone-text">
-                   <div class="zone-label">…</div>   ← left rail: section number, small labels
-                   <div class="zone-body">…</div>    ← reading column: headings, copy, links
-                 </div>
-                 Words only. Capped at a comfortable line length, always aligned to the same columns.
-
-    VISUAL ZONE  <div class="zone-visual">…</div>       ← design tiles, photos. Wide, no running copy.
-                 <div class="zone-visual bleed">…</div> ← edge to edge.
-
-    Bands: add class "band-dark" or "band-accent" to a section to flip its colours.
+    One page for schools: photos first, one action everywhere ("Book a shoot" → the enquiry form at #enquire).
+    Order: hero photos → events → headshots & portraits → large groups → enquiry form.
+    Layout zones (.zone-text / .zone-visual) and bands (.band-dark / .band-accent) work as before: see styles.css.
   -->
 
   <header class="site-header">
     <a href="#top" class="logo" aria-label="Matt Micallef, back to top"><img src="images/signature.png?v=8" alt="Matt Micallef" width="1264" height="309"></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div class="header-actions">
+      <a href="#enquire" class="btn btn-sm header-cta">Book a shoot</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
     <nav id="site-nav" class="site-nav">
-      <a href="#design"><span class="nav-num">01</span>Projects</a>
-      <a href="#photography"><span class="nav-num">02</span>Photo &amp; Video</a>
-      <a href="#about"><span class="nav-num">03</span>About</a>
-      <a href="#contact"><span class="nav-num">04</span>Contact</a>
+      <a href="#events"><span class="nav-num">01</span>Events</a>
+      <a href="#headshots"><span class="nav-num">02</span>Headshots</a>
+      <a href="#groups"><span class="nav-num">03</span>Groups</a>
+      <a href="#enquire"><span class="nav-num">04</span>Enquire</a>
     </nav>
   </header>
 
   <main id="top">
 
-    <!-- ================= INTRO ================= -->
-    <section class="hero">
-      <div class="zone-visual hero-top">
-        <p class="eyebrow">Marketing &amp; Design</p>
-        <p class="eyebrow">Melbourne<span class="hide-mobile">,</span> AU</p>
+    <!-- ================= HERO: the headline, the action, then the photos ================= -->
+    <section class="intro">
+      <div class="zone-visual hero-copy">
+        <p class="eyebrow">School photography · Greater Melbourne</p>
+        <h1 class="hero-title">Photos that show your school <em>at its best.</em></h1>
+        <div class="hero-foot">
+          <p class="hero-sub">Events, headshots and large group photos, shot by someone who knows schools and delivered fast.</p>
+          <div class="cta-row">
+            <a href="#enquire" class="btn">Book a shoot <span aria-hidden="true">→</span></a>
+            <a href="#events" class="link-arrow">See the work <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
       </div>
 
-      <!-- The name and the words. Stacked on phones; side by side on wide screens so both fit the first view. -->
-      <div class="hero-stage">
-        <div class="hero-name">
-          <p class="wordmark" data-fit aria-hidden="true"><span>Matt<i class="dot"></i></span><span>Micallef</span></p>
-        </div>
-        <div class="hero-text">
-          <h1 class="statement"><span>Creatively driven.</span> <span>Brand-conscious.</span> <em>Multidisciplinary.</em></h1>
-          <p class="hero-sub"><span class="nowrap">Design-focused</span> marketing professional helping teams think big, achieve more and make their message travel further.</p>
-          <a href="#design" class="link-arrow">See the work <span aria-hidden="true">↓</span></a>
-        </div>
+      <!-- Three of the strongest: one large, two stacked beside it (side by side under it on phones) -->
+      <div class="zone-visual bleed hero-mosaic" data-gallery>
+        <figure class="photo hero-main">
+          <img src="images/photo/events/event-26-c.jpg" srcset="images/photo/events/480/event-26-c.jpg 480w, images/photo/events/960/event-26-c.jpg 960w, images/photo/events/event-26-c.jpg 1414w" sizes="(min-width: 900px) 66vw, 100vw" alt="Students in yellow house shirts pulling hard in a tug of war" width="1414" height="942" fetchpriority="high">
+        </figure>
+        <figure class="photo">
+          <img src="images/photo/events/event-093-c.jpg" srcset="images/photo/events/480/event-093-c.jpg 480w, images/photo/events/960/event-093-c.jpg 960w, images/photo/events/event-093-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Three girls in hijabs smiling in a corridor" width="1600" height="1066">
+        </figure>
+        <figure class="photo">
+          <img src="images/photo/events/event-01-c.jpg" srcset="images/photo/events/480/event-01-c.jpg 480w, images/photo/events/960/event-01-c.jpg 960w, images/photo/events/event-01-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Secondary student in a grey blazer speaking into a microphone in front of a packed assembly" width="1600" height="1066">
+        </figure>
       </div>
     </section>
 
-    <!-- ================= 01 PROJECTS (dark band) ================= -->
-    <section id="design" class="work band-dark">
-      <!-- Text -->
+    <!-- ================= 01 EVENTS ================= -->
+    <section id="events" class="work">
       <div class="zone-text section-head">
         <div class="zone-label"><p class="section-num">01</p></div>
         <div class="zone-body">
-          <h2>Projects</h2>
-          <p class="section-intro">Recent work, from strategy and content through to launch.</p>
+          <h2>Events</h2>
+          <p class="section-intro">Assemblies, carnivals, graduations, guest visits and themed days. Not just who was there, but how it felt and what it meant.</p>
         </div>
       </div>
-
-      <!-- Featured project text: edit the copy and the facts list freely. Bracketed text is a placeholder. -->
-      <header class="zone-text project-head">
-        <div class="zone-label"><p class="eyebrow">Featured project</p></div>
-        <div class="zone-body">
-          <p class="eyebrow project-client"><a href="https://icom.vic.edu.au/" target="_blank" rel="noopener">Islamic College of Melbourne</a></p>
-          <h3>Website transformation</h3>
-          <p class="eyebrow project-sub">The college</p>
-          <p class="project-body">An independent Islamic college in Melbourne’s west, offering programs from Foundation to Year 12. It’s one of the fastest-growing Islamic schools in Australia and an IB® World School, offering VCE, VCE VM and the IB® Diploma alongside its own internally-developed Islamic leadership diploma, the first of its kind in Australia.</p>
-          <p class="eyebrow project-sub">Project challenges</p>
-          <p class="project-lede">The previous website no longer reflected the College’s investment or standing; it was slow, difficult to maintain and gave little prominence to photography. I led a complete redevelopment focused on targeted enrolment growth and attracting high-calibre staff, while also being seamless to navigate and interpret.</p>
-          <div class="project-stats">
-            <p><span class="stat-top"><span class="stat-num">806%</span><span class="stat-period">Aug–Nov 2026</span></span><span class="stat-label">Contact form engagement increase</span></p>
-            <p><span class="stat-top"><span class="stat-num">330%</span><span class="stat-period">Aug–Nov 2026</span></span><span class="stat-label">General website traffic increase</span></p>
-          </div>
-          <div class="project-points">
-            <div>
-              <p class="eyebrow">Objectives</p>
-              <ul>
-                <li>Build a flexible, future-proof platform that can easily be updated.</li>
-                <li>Make student pathways easy to find and understand, so every family can see where (and how) their child fits.</li>
-                <li>Demonstrate the College’s investment in its facilities, wellbeing programs and values.</li>
-                <li>Attract talented, vision-aligned staff members by showing what sets the College apart.</li>
-              </ul>
-            </div>
-            <div>
-              <p class="eyebrow">Outcomes</p>
-              <ul>
-                <li>A current, on-brand digital platform, ready for targeted, rich media advertising.</li>
-                <li>Clear, engaging content for every stage, from primary to Year 12 and beyond.</li>
-                <li>Visitors now reach the pages that matter: secondary pathways, careers, curriculum, wellbeing and facilities.</li>
-                <li>A dedicated careers area with a streamlined expression of interest system.</li>
-              </ul>
-            </div>
-          </div>
-          <dl class="project-facts">
-            <dt>Format</dt><dd>Website · Desktop &amp; mobile</dd>
-            <dt>Year</dt><dd>2026</dd>
-            <dt>Led</dt><dd>Content strategy · Copywriting · Photography · Image selection</dd>
-            <dt>Contributed</dt><dd>General design · Component development · Information hierarchy</dd>
-            <dt>Development</dt><dd><a href="https://www.jtbstudios.com.au/" target="_blank" rel="noopener">JTB Studios</a> · WordPress · Next.js</dd>
-          </dl>
-        </div>
-      </header>
-
-      <!--
-        Featured web project: the home page on a laptop, then eight pages on phones.
-        Laptop screen: 1920x1200 (captured at 1440x900 @2x). Phone screens: 824x1830 (captured at 412x915).
-        Swap an img src to change a screen. The phones scroll sideways on small screens.
-      -->
-      <div class="zone-visual web-showcase" data-gallery>
-        <figure class="laptop">
-          <div class="laptop-lid"><div class="laptop-screen"><img src="images/design/web-home.jpg" alt="School website home page on desktop: maroon panel with the headline “Faith first, Success follows” beside an aerial photo of the campus" width="1920" height="1200" loading="lazy"></div></div>
-          <div class="laptop-hinge" aria-hidden="true"></div>
-          <div class="laptop-base" aria-hidden="true"></div>
-        </figure>
-        <div class="phone-row" data-drag-scroll tabindex="0" aria-label="Phone views of eight pages, scroll sideways for more">
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-09.jpg" alt="Phone view. Home page, A day at ICOM: a photo of two students working on laptops in a library, above Explore Facilities and College Tours buttons" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-02.jpg" alt="Phone view. Athletics and Sport page: intro text above a photo of a student batting in a cricket match" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-10.jpg?v=3" alt="Phone view. The open menu: College Life, Learning, About Us, Enrol, News, Careers and Contact, with Enrolments and Parent Login buttons" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-03.jpg" alt="Phone view. Faith and Values page: intro text above a close-up of hands holding an open Qur’an" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-05.jpg?v=2" alt="Phone view. SAP and IB® page with the IB® Diploma Programme logos above the page title and intro" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-11.jpg?v=2" alt="Phone view. Primary Enrolments: the 2028 Foundation card, now open, with an Enrol Now button above a photo of two young students in lab coats" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-07.jpg?v=2" alt="Phone view. Events and news header above the first story card" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-          <figure class="phone">
-            <div class="phone-body"><div class="phone-screen"><img src="images/design/mob-08.jpg?v=5" alt="Phone view. Careers page: the heading “Join the ICOM Team” and an introduction above a photo of smiling staff at a College event" width="824" height="1830" loading="lazy"></div></div>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Project facts standard (every design/marketing project):
-        Format · Year · Led, always in that order; then, only where they apply:
-        Contributed · Development (partner and platform) · Locations · Stock -->
-
-    </section>
-
-    <!-- ================= 02 PHOTO & VIDEO ================= -->
-    <section id="photography" class="work">
-      <!-- Text -->
-      <div class="zone-text section-head">
-        <div class="zone-label"><p class="section-num">02</p></div>
-        <div class="zone-body">
-          <h2>Photo &amp; Video</h2>
-          <p class="section-intro">Two years behind the camera, 2025 and 2026. College events and themed weeks, guest visits, athletics and interschool sport, the classroom, and the campus from above.</p>
-          <nav class="filters" aria-label="Photo and video series">
-            <a class="filter" href="#series-events">College Life &amp; Events</a>
-            <a class="filter" href="#series-portraits">Portraits</a>
-            <a class="filter" href="#series-groups">Groups</a>
-            <a class="filter" href="#series-headshots">Headshots</a>
-            <a class="filter" href="#video">Video</a>
-          </nav>
-        </div>
-      </div>
-
-      <!-- SERIES: College Life & Events: every photo at its own shape, in a masonry grid -->
-      <article id="series-events" class="series">
-        <header class="zone-text series-head">
-          <div class="zone-label"><p class="eyebrow">Series 01</p></div>
-          <div class="zone-body">
-            <h3>College Life &amp; Events</h3>
-          </div>
-        </header>
+      <article class="series series-first">
         <!-- Masonry: every photo at its own shape. script.js places each in the shortest column, in reading order. -->
         <div class="zone-visual masonry" data-gallery data-steps="12,30">
-          <figure class="photo">
-            <img src="images/photo/events/event-01-c.jpg" srcset="images/photo/events/480/event-01-c.jpg 480w, images/photo/events/960/event-01-c.jpg 960w, images/photo/events/event-01-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Secondary student in a grey blazer speaking into a microphone in front of a packed assembly" width="1600" height="1066" loading="lazy">
-          </figure>
           <figure class="photo">
             <img src="images/photo/events/event-02-c.jpg" srcset="images/photo/events/480/event-02-c.jpg 480w, images/photo/events/960/event-02-c.jpg 960w, images/photo/events/event-02-c.jpg 1280w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Young students cheering as confetti and balloons fall around a teacher in a classroom" width="1280" height="1600" loading="lazy">
           </figure>
@@ -242,9 +125,6 @@
           </figure>
           <figure class="photo">
             <img src="images/photo/events/event-25-c.jpg" srcset="images/photo/events/480/event-25-c.jpg 480w, images/photo/events/960/event-25-c.jpg 960w, images/photo/events/event-25-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Primary student in yellow mid-race in a sack race on the grass" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-26-c.jpg" srcset="images/photo/events/480/event-26-c.jpg 480w, images/photo/events/960/event-26-c.jpg 960w, images/photo/events/event-26-c.jpg 1414w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students in yellow house shirts pulling hard in a tug of war" width="1414" height="942" loading="lazy">
           </figure>
           <figure class="photo">
             <img src="images/photo/events/event-27-c.jpg" srcset="images/photo/events/480/event-27-c.jpg 480w, images/photo/events/960/event-27-c.jpg 960w, images/photo/events/event-27-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Boys in house colours sprinting along a running track" width="1600" height="1066" loading="lazy">
@@ -349,9 +229,6 @@
             <img src="images/photo/events/event-092.jpg" srcset="images/photo/events/480/event-092.jpg 480w, images/photo/events/960/event-092.jpg 960w, images/photo/events/event-092.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls in pink and blue hijabs working on the floor" width="1600" height="1066" loading="lazy">
           </figure>
           <figure class="photo">
-            <img src="images/photo/events/event-093-c.jpg" srcset="images/photo/events/480/event-093-c.jpg 480w, images/photo/events/960/event-093-c.jpg 960w, images/photo/events/event-093-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Three girls in hijabs smiling in a corridor" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
             <img src="images/photo/events/event-095-c.jpg" srcset="images/photo/events/480/event-095-c.jpg 480w, images/photo/events/960/event-095-c.jpg 960w, images/photo/events/event-095-c.jpg 1005w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls drawing at a table covered in coloured pencils" width="1005" height="1256" loading="lazy">
           </figure>
           <figure class="photo">
@@ -442,15 +319,63 @@
         <!-- Phones only: the grid opens with 12 photos, then 30, then everything (data-steps above; layoutMasonry in script.js) -->
         <button class="load-more" type="button" hidden>Load more <span class="load-more-count"></span></button>
       </article>
+    </section>
 
-      <!-- SERIES: Portraits: consistent studio set, shown as an even grid -->
-      <article id="series-portraits" class="series">
+    <!-- ================= CTA BAND ================= -->
+    <section class="cta-band band-accent" aria-label="Book a shoot">
+      <div class="zone-visual cta-band-inner">
+        <h2>Got an event coming up?</h2>
+        <a href="#enquire" class="btn btn-light">Check availability <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ================= 02 HEADSHOTS & PORTRAITS ================= -->
+    <section id="headshots" class="work">
+      <div class="zone-text section-head">
+        <div class="zone-label"><p class="section-num">02</p></div>
+        <div class="zone-body">
+          <h2>Headshots &amp; portraits</h2>
+          <p class="section-intro">Staff and leadership headshots, and student portraits class by class. A studio set up on site, lit the same way for every person.</p>
+        </div>
+      </div>
+
+      <article class="series series-first">
         <header class="zone-text series-head">
-          <div class="zone-label"><p class="eyebrow">Series 02</p></div>
-          <div class="zone-body">
-            <h3>Graduation Portraits</h3>
-            <p>Studio · Year 12 Graduating Class of 2026 · 12 selected from a series of 98</p>
-          </div>
+          <div class="zone-label"><p class="eyebrow">Staff</p></div>
+          <div class="zone-body"><h3>Leadership headshots</h3></div>
+        </header>
+        <div class="portrait-ribbon is-square" data-gallery data-drag-scroll data-exif="f/5.6 | 1/200 | ISO 100" data-lighting="2 × Godox AD600 Pro II" tabindex="0" aria-label="Headshots, scroll sideways for more">
+          <figure class="frame">
+            <img src="images/photo/headshot-01.jpg" alt="Smiling bald man with a grey-flecked beard in a blue check suit, pink shirt and pocket square" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-02.jpg?v=2" alt="Smiling man with short dark hair in a navy suit, white shirt and dotted tie" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-03.jpg" alt="Smiling man with a short beard in a lilac shirt and black tie" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-04.jpg" alt="Woman in a mint hijab and pale check blazer with a gentle smile" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-05.jpg" alt="Man with a full dark beard in a grey suit, laughing" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-06.jpg" alt="Man with a grey beard in a navy suit and burgundy tie, steady gaze" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-07.jpg?v=2" alt="Woman in a pale pink hijab and cream jumper, smiling" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="frame">
+            <img src="images/photo/headshot-08.jpg" alt="Man with a dark beard in a navy suit and check shirt, smiling" width="1200" height="1200" loading="lazy">
+          </figure>
+        </div>
+      </article>
+
+      <article class="series">
+        <header class="zone-text series-head">
+          <div class="zone-label"><p class="eyebrow">Students</p></div>
+          <div class="zone-body"><h3>Graduation portraits</h3></div>
         </header>
         <!-- Ribbon: one row, scrolls sideways (swipe, trackpad, or drag with the mouse) -->
         <div class="portrait-ribbon" data-gallery data-drag-scroll data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II" tabindex="0" aria-label="Graduation portraits, scroll sideways for more">
@@ -492,15 +417,18 @@
           </figure>
         </div>
       </article>
+    </section>
 
-      <!-- SERIES: Groups: posed group portraits, in justified rows -->
-      <article id="series-groups" class="series">
-        <header class="zone-text series-head">
-          <div class="zone-label"><p class="eyebrow">Series 03</p></div>
-          <div class="zone-body">
-            <h3>Groups</h3>
-          </div>
-        </header>
+    <!-- ================= 03 GROUPS ================= -->
+    <section id="groups" class="work">
+      <div class="zone-text section-head">
+        <div class="zone-label"><p class="section-num">03</p></div>
+        <div class="zone-body">
+          <h2>Large groups</h2>
+          <p class="section-intro">Teams, staff and whole cohorts of 50 to 100, arranged quickly so the day keeps moving.</p>
+        </div>
+      </div>
+      <article class="series series-first">
         <div class="zone-visual bleed photo-rows" data-gallery>
           <figure class="photo">
             <img src="images/photo/group-01.jpg" alt="Group of eleven staff standing in two rows outdoors on a school lawn, between two trees" width="2000" height="1333" loading="lazy">
@@ -533,245 +461,86 @@
           </figure>
         </div>
       </article>
-
-      <!-- SERIES: Headshots: square studio headshots in the same sideways ribbon -->
-      <article id="series-headshots" class="series">
-        <header class="zone-text series-head">
-          <div class="zone-label"><p class="eyebrow">Series 04</p></div>
-          <div class="zone-body">
-            <h3>Headshots</h3>
-            <p>Studio · College Leadership Team</p>
-          </div>
-        </header>
-        <div class="portrait-ribbon is-square" data-gallery data-drag-scroll data-exif="f/5.6 | 1/200 | ISO 100" data-lighting="2 × Godox AD600 Pro II" tabindex="0" aria-label="Headshots, scroll sideways for more">
-          <figure class="frame">
-            <img src="images/photo/headshot-01.jpg" alt="Smiling bald man with a grey-flecked beard in a blue check suit, pink shirt and pocket square" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-02.jpg?v=2" alt="Smiling man with short dark hair in a navy suit, white shirt and dotted tie" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-03.jpg" alt="Smiling man with a short beard in a lilac shirt and black tie" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-04.jpg" alt="Woman in a mint hijab and pale check blazer with a gentle smile" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-05.jpg" alt="Man with a full dark beard in a grey suit, laughing" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-06.jpg" alt="Man with a grey beard in a navy suit and burgundy tie, steady gaze" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-07.jpg?v=2" alt="Woman in a pale pink hijab and cream jumper, smiling" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-08.jpg" alt="Man with a dark beard in a navy suit and check shirt, smiling" width="1200" height="1200" loading="lazy">
-          </figure>
-        </div>
-      </article>
-
-      <!-- VIDEO: short, silent, looping cuts. Each MP4 stays under ~20 MB (Cloudflare's limit is 25 MB per file),
-           with a poster frame that shows while it loads. -->
-      <article id="video" class="series">
-      <!-- Showreel: fast 1.2s cuts from school films and drone footage, soft blur dissolves, ending on the drone rise (720p) -->
-      <div class="zone-text project-head">
-        <div class="zone-label"><p class="eyebrow">2026 Showreel</p></div>
-        <div class="zone-body">
-          <h3>2026 Showreel</h3>
-          <p class="project-lede">Moments from College films I’ve created, both filming and editing: awards nights, wellbeing campaigns, graduation, everyday school life, along with the campus from above.</p>
-          <dl class="project-facts">
-            <dt>Format</dt><dd>Showreel · Event, campaign &amp; aerial video</dd>
-            <dt>Year</dt><dd>2026</dd>
-            <dt>Led</dt><dd>Concept · Filming · Editing</dd>
-          </dl>
-        </div>
-      </div>
-      <div class="zone-visual video-feature">
-        <video class="reel" src="video/showreel-2026-turbo.mp4?v=18" poster="video/showreel-2026-turbo.jpg?v=5" autoplay muted loop playsinline preload="metadata" aria-label="Fast-cut version of the showreel: 32 quick shots of College life, cutting from one moment to the next"></video>
-      </div>
-      </article>
     </section>
 
-    <!-- ================= 03 ABOUT ================= -->
-    <section id="about" class="about band-accent">
-      <!-- Intro: the portrait in the rail; the heading and skills fill the body beside it.
-        Skills use the same three columns and hairline as "Where I fit" and "How I use AI" below. -->
-      <div class="zone-text about-intro">
-        <div class="zone-label">
-          <p class="section-num">03</p>
-          <img class="portrait" src="images/about/matt.jpg?v=3" alt="Matt Micallef" width="815" height="816" loading="lazy">
+    <!-- ================= 04 ENQUIRE (dark band) ================= -->
+    <section id="enquire" class="enquire band-dark">
+      <div class="zone-visual enquire-grid">
+        <div class="enquire-intro">
+          <p class="eyebrow">Book a shoot</p>
+          <h2>Let’s plan your <em>next shoot.</em></h2>
+          <p class="enquire-sub">Tell me what’s coming up. I’ll come back with availability and a quote.</p>
+          <p class="enquire-note">Working with Children Check · Greater Melbourne</p>
+          <p class="email-alt"><span>Or email</span> <a class="email" href="mailto:hello@mattmicallef.com">hello@mattmicallef.com</a></p>
         </div>
-        <div class="zone-body wide">
-          <h2>About Matt</h2>
-          <div class="skills cv-grid skills-grid">
-            <div class="cv-block">
-              <h3>Photo and video</h3>
-              <ul class="plain-list">
-                <li>Portrait, event and group photography</li>
-                <li>RAW editing and advanced retouching</li>
-                <li>Video concepts and storyboarding</li>
-                <li>Filming and editing</li>
-                <li>Podcast production, audio and video</li>
-              </ul>
+
+        <!--
+          Enquiry form: sends to /api/contact (functions/api/contact.js), which emails you via Resend.
+          TURNSTILE: data-sitekey below is the public site key (safe to publish). Its secret pair lives in
+          Cloudflare as TURNSTILE_SECRET. The widget only runs on the hostnames listed in the Turnstile dashboard.
+        -->
+        <form class="contact-form enquiry-form" action="/api/contact" method="post" novalidate>
+          <fieldset class="field choices">
+            <legend>What do you need?</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Student portraits"><span>Student portraits</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Something else"><span>Something else</span></label>
             </div>
-            <div class="cv-block">
-              <h3>Marketing</h3>
-              <ul class="plain-list">
-                <li>Brand strategy and management</li>
-                <li>Education and enrolment marketing</li>
-                <li>Content strategy and copywriting</li>
-                <li>Website and digital transformation</li>
-                <li>Campaigns and targeted advertising</li>
-              </ul>
-            </div>
-            <div class="cv-block">
-              <h3>Design</h3>
-              <ul class="plain-list">
-                <li>Visual identity and branding</li>
-                <li>Website and UI design</li>
-                <li>Stationery and corporate collateral</li>
-                <li>Large format, banners and posters</li>
-                <li>Event planning and design</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+          </fieldset>
 
-      <!-- Text: where I fit, three short points across the body columns -->
-      <div class="zone-text fit">
-        <div class="zone-label fit-label">
-          <svg class="fit-icon" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="15" r="8.5"/>
-            <path d="M7 40c0-8.3 7.6-14 17-14s17 5.7 17 14c0 2.8-2.2 5-5 5H12c-2.8 0-5-2.2-5-5z"/>
-          </svg>
-          <p class="eyebrow">Where I fit</p>
-        </div>
-        <ul class="zone-body wide fit-row">
-          <li>
-            <h3>Creative direction</h3>
-            <p>A clear idea for every campaign, carried through to the small details most people won’t notice but would miss.</p>
-          </li>
-          <li>
-            <h3>Brand first</h3>
-            <p>Decisions come from the brand and its strategy, not personal taste. If I can’t explain a choice, it doesn’t go out.</p>
-          </li>
-          <li>
-            <h3>Dedication</h3>
-            <p>An old-school work ethic with a modern skillset. I see things through, and I’m still learning as I go.</p>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Text: how I use AI. A short intro, then three points in the same layout as "Where I fit" -->
-      <div class="zone-text fit">
-        <div class="zone-label fit-label">
-          <svg class="fit-icon" viewBox="0 0 48 48" aria-hidden="true">
-            <path class="star" d="M22 6c1.2 9.4 6.6 14.8 16 16-9.4 1.2-14.8 6.6-16 16-1.2-9.4-6.6-14.8-16-16 9.4-1.2 14.8-6.6 16-16z"/>
-            <path class="star-sm" d="M38 2c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z"/>
-          </svg>
-          <p class="eyebrow">How I use AI</p>
-        </div>
-        <div class="zone-body wide">
-          <p class="fit-intro">AI is part of everyone’s day-to-day, and we all use it differently. Me? I use it to learn new skills fast and build automated systems that free up time for creative and strategy work. The ideas, design and photography are always my own. Technology has supported creative work for decades, and AI is no different. It just brings more responsibility to use it well, with people leading.</p>
-          <ul class="fit-row">
-            <li>
-              <h3>Scripted production</h3>
-              <p>Scripts that turn data into finished, on-brand artwork at scale, without the manual work. Validation-checks essential.</p>
-            </li>
-            <li>
-              <h3>Workflow automation</h3>
-              <p>Inbox parsing that feeds synced Outlook and Google calendars, timetable logic included, plus scheduled, personalised mail merges.</p>
-            </li>
-            <li>
-              <h3>AI-assisted development</h3>
-              <p>Back-end code built from my front-end design thinking, plus platform configuration, agent-run archiving and general tech housekeeping.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= QUOTE (closing thought before Contact) ================= -->
-    <section class="quote" aria-label="Quote">
-      <div class="zone-text">
-        <div class="zone-label"></div>
-        <figure class="zone-body wide pull">
-          <blockquote><p>“I alone cannot change the world, but I can cast a stone across the water to create many <em>ripples.</em>”</p></blockquote>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ================= 04 CONTACT (accent band) ================= -->
-    <section id="contact" class="contact band-dark">
-      <div class="zone-text">
-        <div class="zone-label"><p class="section-num">04</p></div>
-        <div class="zone-body wide">
-          <p class="eyebrow">Contact</p>
-          <h2 class="contact-title">Say ‘hello!’</h2>
-        </div>
-      </div>
-      <!-- Text -->
-      <div class="zone-text">
-        <div class="zone-label"></div>
-        <div class="zone-body">
-          <!--
-            Contact form: sends to /api/contact (functions/api/contact.js), which emails you via Resend.
-            TURNSTILE: data-sitekey below is the public site key (safe to publish). Its secret pair lives in
-            Cloudflare as TURNSTILE_SECRET. The widget only runs on the hostnames listed in the Turnstile dashboard.
-          -->
-          <form class="contact-form" action="/api/contact" method="post" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="cf-name">Name</label>
-                <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
-                <p class="field-error" id="cf-name-error" hidden></p>
-              </div>
-              <div class="field">
-                <label for="cf-email">Email</label>
-                <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
-                <p class="field-error" id="cf-email-error" hidden></p>
-              </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-school">School</label>
+              <input id="cf-school" name="school" type="text" autocomplete="organization" maxlength="150" required>
+              <p class="field-error" id="cf-school-error" hidden></p>
             </div>
             <div class="field">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" rows="5" maxlength="5000" required></textarea>
-              <p class="field-error" id="cf-message-error" hidden></p>
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              <p class="field-error" id="cf-name-error" hidden></p>
             </div>
-
-            <!-- Spam traps: hidden from people, filled in by bots -->
-            <div class="hp" aria-hidden="true">
-              <label for="cf-company">Company</label>
-              <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+              <p class="field-error" id="cf-email-error" hidden></p>
             </div>
-            <input type="hidden" name="t" value="">
-
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1_8ZHUkkzr5vr3" data-appearance="interaction-only" data-theme="light"></div>
-
-            <div class="form-actions">
-              <button type="submit" class="send">Send message <span aria-hidden="true">→</span></button>
-              <p class="form-status" role="status" aria-live="polite"></p>
+            <div class="field">
+              <label for="cf-phone">Phone <span class="opt">optional</span></label>
+              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
             </div>
-          </form>
+          </div>
+          <div class="field">
+            <label for="cf-message">Tell me about it</label>
+            <textarea id="cf-message" name="message" rows="4" maxlength="5000" placeholder="What’s on, when, and roughly how many people." required></textarea>
+            <p class="field-error" id="cf-message-error" hidden></p>
+          </div>
 
-          <p class="email-alt"><span>Or email</span> <a class="email" href="mailto:hello@mattmicallef.com">hello@mattmicallef.com</a></p>
-          <!--
-            Social links: hidden until they have real addresses. To show one, put the URL in and move the list out of this comment.
-            <ul class="socials">
-              <li><a href="https://www.instagram.com/YOUR-HANDLE/" rel="me">Instagram</a></li>
-              <li><a href="https://www.linkedin.com/in/YOUR-PROFILE/" rel="me">LinkedIn</a></li>
-              <li><a href="https://www.behance.net/YOUR-PROFILE" rel="me">Behance</a></li>
-            </ul>
-          -->
-        </div>
+          <!-- Spam traps: hidden from people, filled in by bots -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-company">Company</label>
+            <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="t" value="">
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1_8ZHUkkzr5vr3" data-appearance="interaction-only" data-theme="dark"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="send">Send enquiry <span aria-hidden="true">→</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer band-accent">
+  <footer class="site-footer band-dark">
     <div class="zone-visual footer-row">
-      <span>© <span id="year"></span> Matt Micallef · All Rights Reserved</span>
+      <span>© <span id="year"></span> Matt Micallef · School photography, Greater Melbourne</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
@@ -790,6 +559,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=51"></script>
+  <script src="script.js?v=100"></script>
 </body>
 </html>

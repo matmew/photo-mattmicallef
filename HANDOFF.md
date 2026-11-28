@@ -4,6 +4,17 @@ Forked from the portfolio site (repo `matmew/my-website`, live at mattmicallef.c
 exact copy of that site so the content, design system and photo pipeline carry over. The goal is to turn it
 into the website for Matt's own **school event photography business**.
 
+## Status (28 Nov 2026)
+- Live at photo.mattmicallef.com (Cloudflare Pages project `photo-mattmicallef`, deploys on push to `main`),
+  still behind the password gate.
+- Rights: Matt has the College's permission to use the photos.
+- The site is now one page, photos only (no video): hero photos → Events → Headshots & portraits → Large groups →
+  enquiry form. "Book a shoot" is the one action everywhere. Audience: school events and marketing managers;
+  what they care about: do the photos look good and professional, and how do I contact him.
+- Enquiry form fields: services (chips), school, name, email, phone (optional), message. Emails via Resend, which
+  still needs `RESEND_API_KEY` set on the Pages project. Turnstile already includes the new hostnames.
+- Still to decide: phone number on the site, hero photo choice, curating the events grid.
+
 ## Goal
 A business site that wins school bookings: graduation and studio portraits, staff headshots, group photos,
 events and themed days, sport, and drone/aerial work. It should make the work look undeniable and make it
