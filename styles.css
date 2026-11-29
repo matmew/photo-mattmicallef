@@ -1625,3 +1625,9 @@ body { transition: opacity 1s ease; }
 }
 #portraits { padding-top: 0; }   /* follows straight on from the headshots */
 @media (min-width: 900px) { #portraits { padding-top: 2rem; } }
+/* The lead event photo: never cropped, so heads and caps stay in frame */
+.story-wide img { max-height: none; }
+@media (min-width: 900px) {
+  .story-lead { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .story-lead .photo { grid-column: 1 / 9; }   /* two-thirds, set left; the book fair photo below sits right */
+}
