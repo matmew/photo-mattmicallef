@@ -36,7 +36,7 @@
 
   <!--
     One page for schools: photos first, one action everywhere ("Book a shoot" → the enquiry form at #enquire).
-    Order: hero photos → events → headshots & portraits → large groups → enquiry form.
+    Order: hero photos → events → headshots & portraits → enquiry form. (Groups section removed for now; photos stay in images/photo/.)
     Layout zones (.zone-text / .zone-visual) and bands (.band-dark / .band-accent) work as before: see styles.css.
   -->
 
@@ -50,8 +50,7 @@
     <nav id="site-nav" class="site-nav">
       <a href="#events"><span class="nav-num">01</span>Events</a>
       <a href="#headshots"><span class="nav-num">02</span>Headshots</a>
-      <a href="#groups"><span class="nav-num">03</span>Groups</a>
-      <a href="#enquire"><span class="nav-num">04</span>Enquire</a>
+      <a href="#enquire"><span class="nav-num">03</span>Enquire</a>
     </nav>
   </header>
 
@@ -423,49 +422,6 @@
       </article>
     </section>
 
-    <!-- ================= 03 GROUPS ================= -->
-    <section id="groups" class="work">
-      <div class="zone-text section-head">
-        <div class="zone-label"><p class="section-num">03</p></div>
-        <div class="zone-body">
-          <h2>Large groups</h2>
-          <p class="section-intro">Teams, staff and whole cohorts of 50 to 100, arranged quickly so the day keeps moving.</p>
-        </div>
-      </div>
-      <article class="series series-first">
-        <div class="zone-visual bleed photo-rows" data-gallery>
-          <figure class="photo">
-            <img src="images/photo/group-01.jpg" alt="Group of eleven staff standing in two rows outdoors on a school lawn, between two trees" width="2000" height="1333" loading="lazy">
-          </figure>
-          <figure class="photo" data-row-sm="sport" data-order-sm="91">
-            <img src="images/photo/events/event-12-c.jpg" alt="Primary girls football team in black kits with medals, posed with their coaches" width="786" height="524" loading="lazy">
-          </figure>
-          <figure class="photo" data-row-sm="sport" data-order-sm="92">
-            <img src="images/photo/group-02.jpg" alt="Girls’ football team in black and gold jerseys, front row kneeling with a red runners-up pennant, coaches standing at each end" width="2000" height="1333" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/group-03.jpg?v=2" alt="Nine adults in Wild West costume, a sheriff in black at the centre, posed against a black studio backdrop" width="2000" height="1333" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/group-04.jpg?v=2" alt="Four students in grey blazers with maroon trim, two either side of a man in a grey suit, against a grey studio backdrop" width="2000" height="1333" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-130-c.jpg" alt="Four women staff members in embroidered robes and hijabs smiling together under trees" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/group-05.jpg" alt="Four women seated in a row along a bench in a school courtyard, smiling at the camera, the nearest in a denim jacket and grey hijab" width="2000" height="1333" loading="lazy">
-          </figure>
-          <!-- data-row / data-row-sm / data-order-sm: fixed rows and phone order, see layoutRows() in script.js.
-               Phones: the Year 12 pair moves up to the second row and the two sports photos take the last row. -->
-          <figure class="photo" data-row="year12" data-order-sm="11">
-            <img src="images/photo/events/event-050.jpg" alt="The Year 12 class of 2026 seated in rows in the sports hall" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo" data-row="year12" data-order-sm="12">
-            <img src="images/photo/events/event-051.jpg" alt="The Year 12 class of 2026 lined up for a whole-cohort photo in the sports hall" width="1600" height="1066" loading="lazy">
-          </figure>
-        </div>
-      </article>
-    </section>
 
     <!-- ================= 04 ENQUIRE (dark band) ================= -->
     <section id="enquire" class="enquire band-dark">
