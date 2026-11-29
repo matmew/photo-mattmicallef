@@ -2132,3 +2132,7 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .cover-media::before { background: linear-gradient(to top right, rgba(246,214,190,.95) 0%, rgba(246,214,190,.55) 28%, rgba(246,214,190,0) 58%); }
 .cover-media img { object-position: 48% 45%; }
 @media (min-width: 900px) { .cover-media img { object-position: 50% 45%; } }
+.cover-media img { object-position: 42% 40%; }   /* the boy at the desk in view */
+@media (min-width: 900px) { .cover-media img { object-position: 40% 40%; } }
+.cover-media img { object-position: 54% 30%; }   /* the boy with the mic in view */
+@media (min-width: 900px) { .cover-media img { object-position: 54% 30%; } }
