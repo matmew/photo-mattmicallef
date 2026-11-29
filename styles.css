@@ -2198,3 +2198,4 @@ h2 em, .statement-text em { color: var(--ink); }
 @media (min-width: 900px) { #early-learning { padding-top: 7rem; } }
 .trio .photo img { object-fit: cover; }
 .enquire h2 em, .enquire-intro h2 em, .enquire-title em { color: var(--ink); }
+#events img[src*="event-02-c"] { object-position: 50% 38%; }   /* confetti: the teacher's smile in frame */
