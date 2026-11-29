@@ -2138,3 +2138,5 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 @media (min-width: 900px) { .cover-media img { object-position: 54% 30%; } }
 .cover-media img { object-position: 60% 40%; }   /* camel ride: rider and camel's head in view */
 @media (min-width: 900px) { .cover-media img { object-position: 58% 40%; } }
+.cover-media img { object-position: 34% 40%; }   /* the boy with the ball in view */
+@media (min-width: 900px) { .cover-media img { object-position: 30% 40%; } }
