@@ -2033,4 +2033,4 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 }
 
 /* Headshots 1 and 6: zoom 5% so they match the others in the row */
-#headshots img[src*="headshot-01"], #headshots img[src*="headshot-08"] { transform: scale(1.05); transform-origin: 50% 40%; }
+#headshots img[src*="headshot-01"], #headshots img[src*="headshot-08"] { transform: scale(1.07); transform-origin: 50% 40%; }
