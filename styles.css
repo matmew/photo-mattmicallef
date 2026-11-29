@@ -1966,3 +1966,15 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .photo:hover img, .frame:hover img, .tile:hover img { transform: none !important; }
   #athletics .photo:hover img[src*="athletics-tug-of-war"] { transform: scale(1.28) !important; }
 }
+
+/* Phones: the two section buttons sit side by side on one row */
+@media (max-width: 599px) {
+  .section-cta, .cta-row { flex-wrap: nowrap; gap: .6rem; }
+  .section-cta .btn, .cta-row .btn { min-height: 50px; padding: 0 1.15rem; font-size: .98rem; }
+  .section-cta .btn:first-child, .cta-row .btn:first-child { flex: 1 1 auto; justify-content: center; }
+  .section-cta .btn-ghost, .cta-row .btn-ghost { flex: 0 0 auto; }
+}
+@media (max-width: 389px) {
+  .section-cta .btn, .cta-row .btn { padding: 0 .9rem; font-size: .9rem; gap: .4rem; }
+  .section-cta .btn > span[aria-hidden], .cta-row .btn > span[aria-hidden] { display: none; }
+}
