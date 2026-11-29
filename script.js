@@ -658,7 +658,7 @@ document.querySelectorAll('.frame').forEach(fig => {
 // ---------- Cursor: a blue dot that opens into a ring over links, and a "View" disc over work (mouse/trackpad only) ----------
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (finePointer) {
+if (false && finePointer) {   // custom cursor switched off (29 Nov): the normal pointer is clearer
   const cursor = document.createElement('div');
   cursor.className = 'cursor off';
   cursor.setAttribute('aria-hidden', 'true');
@@ -695,7 +695,7 @@ if (finePointer) {
 }
 
 // ---------- Reveal on scroll: text rises, work wipes up ----------
-if ('IntersectionObserver' in window && !calm) {
+if ('IntersectionObserver' in window && !calm) {   // off for anyone whose device asks for reduced motion
   const textEls = document.querySelectorAll('.zone-text, .hero-top, .hero-text');   /* the name has its own intro */
   const mediaEls = document.querySelectorAll('.tile, .frame, .photo, .portrait, .laptop, .phone');
   textEls.forEach(el => el.classList.add('reveal'));
