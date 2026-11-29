@@ -1908,3 +1908,11 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 @media (hover: hover) and (min-width: 900px) {
   #athletics .photo:hover img[src*="athletics-tug-of-war"] { transform: scale(1.32); }
 }
+
+/* Trio with a portrait (4:5) lead beside two stacked 3:2 photos, the same height.
+   Lead width = 0.8 x (2 x side/1.5 + gap), so the columns are about 1.067 : 1. */
+.trio.is-tall-main .trio-main img { aspect-ratio: 4 / 5; }
+@media (min-width: 900px) {
+  .trio.is-tall-main { grid-template-columns: calc((100% - var(--gap)) * 0.5162 + 0.8 * var(--gap) * 0.4838) 1fr; }
+  .trio.is-tall-main .trio-main img { aspect-ratio: auto; height: 100%; object-fit: cover; }
+}
