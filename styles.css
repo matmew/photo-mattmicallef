@@ -1751,3 +1751,7 @@ body { transition: opacity 1s ease; }
   .photo-band::after { height: 75%; background: linear-gradient(to top, rgba(18,18,17,.95) 0%, rgba(18,18,17,.8) 30%, rgba(18,18,17,.35) 65%, rgba(18,18,17,0) 100%); }
 }
 .photo-band-media::after { opacity: .8; }   /* orange multiply at 80% */
+/* Gradient tilted slightly, rising from the bottom-left corner (full height so there's no seam at its top edge) */
+@media (min-width: 900px) {
+  .photo-band::after { top: 0; height: auto; background: linear-gradient(18deg, rgba(18,18,17,.95) 0%, rgba(18,18,17,.8) 25%, rgba(18,18,17,.35) 50%, rgba(18,18,17,0) 72%); }
+}
