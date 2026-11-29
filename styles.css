@@ -2085,3 +2085,5 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 }
 .cover-media img { opacity: .42; }
 .intro-cover .hero-sub { font-weight: 500; max-width: 30ch; }
+.cover-media img { object-position: 62% 30%; }   /* keep the kids' faces in view above the headline */
+@media (max-width: 899px) { .cover-media img { object-position: 64% 20%; } }
