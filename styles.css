@@ -1998,3 +1998,9 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .hero-title .hero-em-i { font-style: italic; letter-spacing: -0.01em; }
 @media (max-width: 599px) { .hero-title { font-size: 12.2vw; } }
 @media (max-width: 599px) { .hero-title { font-size: 10.8vw; } }   /* "from the inside out." on one phone line */
+
+/* Headline back in Inter, using Inter's true italic for "from the inside out." */
+.hero-title, .hero-title em, .hero-title .hero-em-i { font-family: "Inter", system-ui, sans-serif; }
+.hero-title { font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-size: clamp(2.6rem, 5.6vw, 6.5rem); }
+.hero-title .hero-em-i { font-weight: 500; font-style: italic; letter-spacing: -0.04em; }
+@media (max-width: 599px) { .hero-title { font-size: 9vw; } }
