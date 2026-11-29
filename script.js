@@ -407,7 +407,7 @@ if (contactForm) {
         const done = document.createElement('div');
         done.className = 'form-done';
         done.tabIndex = -1;
-        done.innerHTML = '<h3></h3><p>Got it. I’ll be in touch soon with availability and a quote.</p>';
+        done.innerHTML = '<h3></h3><p>Got it. Expect a reply soon with availability and a quote.</p>';
         done.querySelector('h3').textContent = `Thanks, ${firstName}.`;
         contactForm.replaceWith(done);
         done.focus();
@@ -712,7 +712,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('video.reel').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 }
 
-// ---------- "Call us": the number isn't in the page; it's fetched from /api/phone only when pressed ----------
+// ---------- "Call now": the number isn't in the page; it's fetched from /api/phone only when pressed ----------
 // Phones go straight to the dialler; on a computer the button shows the number instead.
 const callBtns = document.querySelectorAll('[data-call]');
 if (callBtns.length) {

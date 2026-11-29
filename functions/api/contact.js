@@ -29,7 +29,7 @@ export async function onRequestPost(context) {
     console.log('contact form crashed', err && err.stack ? err.stack : String(err));
     return json(FAIL, {
       ok: false,
-      error: 'Something went wrong on our side. Please email hello@mattmicallef.com instead.',
+      error: 'Something went wrong. Please email hello@mattmicallef.com instead.',
       code: 'crash',
       detail: String((err && err.message) || err).slice(0, 200),
     });
@@ -73,7 +73,7 @@ async function handle({ request, env }) {
 
   if (env.TURNSTILE_SECRET) {
     const passed = await verifyTurnstile(env.TURNSTILE_SECRET, form.get('cf-turnstile-response'), request.headers.get('CF-Connecting-IP'));
-    if (!passed) return reply(403, { ok: false, error: 'We couldn’t confirm you’re human. Please try again.', code: 'turnstile' });
+    if (!passed) return reply(403, { ok: false, error: 'The human check didn’t pass. Please try again.', code: 'turnstile' });
   }
 
   if (!env.RESEND_API_KEY) {
