@@ -1916,3 +1916,8 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .trio.is-tall-main { grid-template-columns: calc((100% - var(--gap)) * 0.5162 + 0.8 * var(--gap) * 0.4838) 1fr; }
   .trio.is-tall-main .trio-main img { aspect-ratio: auto; height: 100%; object-fit: cover; }
 }
+
+/* One even gap: rows of photos sit the same distance apart as photos side by side */
+.story, .story .trio + .story-pair, .trio + .story-pair, .grad-mix + .story { gap: var(--gap); }
+@media (min-width: 900px) { .story { gap: var(--gap); } }
+.story > .zone-visual + .zone-visual { margin-top: 0; }
