@@ -1921,3 +1921,23 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .story, .story .trio + .story-pair, .trio + .story-pair, .grad-mix + .story { gap: var(--gap); }
 @media (min-width: 900px) { .story { gap: var(--gap); } }
 .story > .zone-visual + .zone-visual { margin-top: 0; }
+
+/* ---------- About: photo and the trust points ---------- */
+.about-strip { border-top: 1px solid var(--line); }
+.about-grid { display: grid; gap: 2rem; align-items: center; }
+.about-photo { margin: 0; max-width: 22rem; border-radius: var(--radius); overflow: hidden; }
+.about-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.about-copy h2 { margin-top: .6rem; }
+.about-lede { margin: 1.25rem 0 0; font-size: 1.15rem; line-height: 1.55; color: var(--soft); max-width: 52ch; }
+.trust-list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.trust-list li {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+  font-size: .95rem; color: var(--text);
+}
+.trust-list li::before { content: "✓"; color: var(--accent); font-weight: 600; }
+@media (min-width: 900px) {
+  .about-grid { grid-template-columns: 4fr 7fr; gap: clamp(3rem, 6vw, 6rem); }
+  .about-photo { max-width: none; }
+  .about-lede { font-size: 1.3rem; }
+}
