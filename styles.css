@@ -2004,3 +2004,5 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .hero-title { font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-size: clamp(2.6rem, 5.6vw, 6.5rem); }
 .hero-title .hero-em-i { font-weight: 500; font-style: italic; letter-spacing: -0.04em; }
 @media (max-width: 599px) { .hero-title { font-size: 9vw; } }
+/* Headline: no italic, the orange alone carries the tagline */
+.hero-title .hero-em-i { font-style: normal; font-weight: 600; letter-spacing: -0.045em; }
