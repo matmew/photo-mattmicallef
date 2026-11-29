@@ -2226,3 +2226,8 @@ h2 em, .statement-text em { color: var(--ink); }
 .grad-mix-portraits .frame { height: 100%; }
 /* Headshots line up with the heading on every screen width */
 @media (min-width: 900px) { #headshots .people { max-width: var(--max) !important; margin-inline: auto !important; } }
+/* Graduation: three tall photos, the stairs then two portraits, all one height */
+.grad-mix.is-tall .grad-lead img { aspect-ratio: 4 / 5; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .grad-mix.is-tall { grid-template-columns: 1fr 2fr !important; }
+}
