@@ -2199,3 +2199,9 @@ h2 em, .statement-text em { color: var(--ink); }
 .trio .photo img { object-fit: cover; }
 .enquire h2 em, .enquire-intro h2 em, .enquire-title em { color: var(--ink); }
 #events img[src*="event-02-c"] { object-position: 50% 38%; }   /* confetti: the teacher's smile in frame */
+
+/* Alternate the galleries: in every second section the two small photos sit on the left */
+@media (min-width: 900px) {
+  #academics .trio, #athletics .trio { direction: rtl; }
+  #academics .trio > *, #athletics .trio > * { direction: ltr; }
+}
