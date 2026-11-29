@@ -1988,3 +1988,13 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 
 /* Headline: one weight for both lines; the orange alone sets the tagline apart */
 .hero-title, .hero-title em, .hero-title .hero-em-i { font-weight: 500; }
+
+/* Headline in Instrument Serif, which has a true italic for "from the inside out." */
+.hero-title, .hero-title em, .hero-title .hero-em-i {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+.hero-title { letter-spacing: -0.02em; line-height: .98; font-size: clamp(3.1rem, 6.6vw, 7.4rem); max-width: none; }
+.hero-title .hero-em-i { font-style: italic; letter-spacing: -0.01em; }
+@media (max-width: 599px) { .hero-title { font-size: 12.2vw; } }
+@media (max-width: 599px) { .hero-title { font-size: 10.8vw; } }   /* "from the inside out." on one phone line */
