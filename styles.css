@@ -1886,3 +1886,6 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 /* Header button: ink on apricot (29 Nov) */
 .header-cta { background: var(--accent-soft); color: var(--ink); }
 @media (hover: hover) { .header-cta:hover { background: var(--ink); color: var(--paper); } }
+#academics { padding-top: 5rem; }
+@media (min-width: 900px) { #academics { padding-top: 7rem; } }
+.story .trio + .story-pair { margin-top: var(--gap); }
