@@ -2119,3 +2119,11 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .intro-cover .hero-foot { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 30rem; margin-top: 2rem; padding: 0; }
   .scroll-cue { grid-column: 1; grid-row: 2; margin: 0 0 2.5rem; padding-left: max(var(--pad), (100vw - var(--max)) / 2 + var(--pad)); }
 }
+
+/* Split cover photo with the subdued paper treatment: soft black and white, a hint of orange */
+.cover-media { background: var(--paper); }
+.cover-media img { mix-blend-mode: multiply; opacity: .5; filter: grayscale(1) contrast(1.05) brightness(1.08); }
+.cover-media::after { display: block; content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; opacity: .12; pointer-events: none; }
+/* Hybrid: some colour kept, softened toward the paper */
+.cover-media img { opacity: .78; filter: saturate(.55) contrast(.98) brightness(1.06); }
+.cover-media::after { opacity: .08; }
