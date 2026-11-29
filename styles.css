@@ -1882,3 +1882,7 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .field-select select:focus { border-bottom-color: var(--text); box-shadow: 0 1px 0 var(--text); }
 .field-select select:invalid, .field-select select option[value=""] { color: var(--muted); }
 @media (min-width: 900px) { .field-select select { font-size: 1.5rem; } }
+
+/* Header button: ink on apricot (29 Nov) */
+.header-cta { background: var(--accent-soft); color: var(--ink); }
+@media (hover: hover) { .header-cta:hover { background: var(--ink); color: var(--paper); } }
