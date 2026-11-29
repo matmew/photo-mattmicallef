@@ -1985,3 +1985,6 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .hero-title .hero-em-i { font-style: italic; }
 @media (max-width: 599px) { .hero-title { font-size: clamp(2.3rem, 10vw, 3rem); } }
 .hero-title .hero-em-i { display: block; }   /* the tagline phrase always on its own line */
+
+/* Headline: one weight for both lines; the orange alone sets the tagline apart */
+.hero-title, .hero-title em, .hero-title .hero-em-i { font-weight: 500; }
