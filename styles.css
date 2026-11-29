@@ -2031,3 +2031,6 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 @media (min-width: 900px) {
   .section-intro, .statement-text, .about-lede, .enquire-sub { max-width: 85vw; text-align: left; }   /* left aligned, 85% of the screen width */
 }
+
+/* Headshots 1 and 6: zoom 5% so they match the others in the row */
+#headshots img[src*="headshot-01"], #headshots img[src*="headshot-08"] { transform: scale(1.05); transform-origin: 50% 40%; }
