@@ -2009,3 +2009,16 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .hero-title .hero-em-i { font-weight: 400; letter-spacing: -0.04em; }   /* lighter orange line under the semibold first line */
 .hero-title { line-height: 1.12; }   /* a little more air between the two headline lines */
 .about-lede + .about-lede { margin-top: 1rem; }
+
+/* Statement between the hero and Events */
+.statement-strip { padding-block: 4.5rem 1rem !important; }
+.statement-text {
+  margin: 0; max-width: 30ch;
+  font-family: "Inter", system-ui, sans-serif; font-weight: 500;
+  font-size: clamp(1.6rem, 3.1vw, 3rem); line-height: 1.22; letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.statement-text em { font-style: normal; color: var(--accent); }
+@media (min-width: 900px) { .statement-strip { padding-block: 7rem 1rem !important; } }
+.statement-list { margin: 2.5rem 0 0; }
+@media (min-width: 900px) { .statement-list { grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; } }
