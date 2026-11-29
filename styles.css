@@ -2241,3 +2241,16 @@ h2 em, .statement-text em { color: var(--ink); }
 /* Headshot 1 (06): 4% larger in frame */
 #headshots img[src*="headshot-06"] { transform: scale(1.04); transform-origin: 50% 40%; }
 @media (hover: hover) and (pointer: fine) { #headshots .frame:hover img[src*="headshot-06"] { transform: scale(1.08) !important; } }
+
+/* "Let's plan your next shoot." styled like the cover headline: Fraunces, orange "next shoot." */
+.enquire-intro h2, .enquire-title {
+  font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.03em; line-height: 1.04;
+  font-optical-sizing: none; font-variation-settings: "opsz" 48, "SOFT" 0, "WONK" 0;
+}
+.enquire-intro h2 em, .enquire-title em, .enquire h2 em { font-family: inherit; font-weight: 500; font-style: normal; color: var(--accent); }
+
+/* Section headings (Early learning, Academics, Events…) in Fraunces too */
+h2 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.03em; line-height: 1.04;
+  font-optical-sizing: none; font-variation-settings: "opsz" 48, "SOFT" 0, "WONK" 0;
+}
