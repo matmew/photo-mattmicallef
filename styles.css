@@ -15,6 +15,7 @@
   --ink: #121211;
   --accent: #e8590c;            /* the site orange: buttons, emphasis, numbers, hovers */
   --on-accent: #121211;         /* text on the orange: ink (paper fails contrast on orange) */
+  --accent-soft: #f5a56b;       /* softer apricot for buttons with ink text */
 
   --bg: var(--paper);
   --text: var(--ink);
@@ -1630,4 +1631,62 @@ body { transition: opacity 1s ease; }
 @media (min-width: 900px) {
   .story-lead { display: grid; grid-template-columns: repeat(12, 1fr); }
   .story-lead .photo { grid-column: 1 / 9; }   /* two-thirds, set left; the book fair photo below sits right */
+}
+
+/* Sections follow one another closely: the photos carry the rhythm */
+#sports, #graduation { padding-top: 5rem; }
+#portraits, #headshots { padding-top: 3rem; }
+@media (min-width: 900px) {
+  #sports, #graduation { padding-top: 7rem; }
+  #portraits, #headshots { padding-top: 5rem; }
+  .site-nav { gap: 1.75rem; }
+  /* A tall photo beside a wide one, the same height: widths in proportion to their shapes (4:5 and 3:2) */
+  .story-pair.is-mixed { grid-template-columns: 4fr 7.5fr; }
+}
+.story-pair.is-mixed .photo:first-child img { aspect-ratio: 4 / 5; }
+
+/* Buttons with ink text use the softer apricot; the strong orange stays for emphasis in headlines */
+.btn, .enquire .send { background: var(--accent-soft); }
+.chip input:checked + span { background: var(--accent-soft); border-color: var(--accent-soft); }
+@media (hover: hover) {
+  .chip:hover input:checked + span { border-color: var(--accent-soft); }
+}
+
+/* Hero: the side photos keep their own 3:2 shape (no heads cut off); the big one fills the same height */
+@media (min-width: 900px) {
+  .hero-mosaic { height: auto; grid-template-rows: auto auto; }
+  .hero-mosaic .photo:not(.hero-main) img { aspect-ratio: 3 / 2; height: auto; }
+  .hero-mosaic .hero-main { height: 100%; }
+  .hero-mosaic .hero-main img { height: 100%; }
+}
+.hero-mosaic img[src*="event-103-c"] { object-position: 50% 15%; }   /* cricket: keep the helmets in frame */
+.btn.btn-ghost { background: transparent; }   /* "Call us" stays outlined */
+@media (hover: hover) {
+  .btn.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .photo-band .btn.btn-ghost-light:hover, .enquire .btn.btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
+}
+
+/* =========================================================
+   NO CROPPING: every photo at its original shape
+   ========================================================= */
+/* Hero, desktop: big 3:2 photo beside two stacked 3:2 photos, the same total height.
+   Right column width r = (W - 2.5 gaps) / 3 makes the left photo's height equal two right photos plus one gap. */
+@media (min-width: 900px) {
+  .hero-mosaic { grid-template-columns: 1fr calc((100% - 2.5 * var(--gap)) / 3); }
+  .hero-mosaic .hero-main, .hero-mosaic .hero-main img { height: auto; }
+  .hero-mosaic .photo img { aspect-ratio: 3 / 2; height: auto; }
+}
+.hero-mosaic img[src*="event-103-c"] { object-position: 50% 50%; }
+
+/* Photo band: the photo at 3:2. Desktop: text over the photo. Phones: photo, then text on black underneath. */
+.photo-band { min-height: 0; display: block; padding: 0 !important; background: var(--ink); }
+.photo-band-img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.photo-band::after { display: none; }
+.photo-band-inner { padding-block: 2.5rem 3rem; }
+@media (min-width: 900px) {
+  .photo-band { min-height: 0; }
+  .photo-band-img { position: relative; }
+  .photo-band-inner { position: absolute; left: 0; right: 0; bottom: 0; padding-block: 0 5rem; }
+  .photo-band::after { display: block; top: auto; height: 60%; background: linear-gradient(to top, rgba(18,18,17,.85), rgba(18,18,17,0)); z-index: 0; }
+  .photo-band-inner { z-index: 1; }
 }
