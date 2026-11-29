@@ -2124,6 +2124,3 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .cover-media { background: var(--paper); }
 .cover-media img { mix-blend-mode: multiply; opacity: .5; filter: grayscale(1) contrast(1.05) brightness(1.08); }
 .cover-media::after { display: block; content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; opacity: .12; pointer-events: none; }
-/* Hybrid: some colour kept, softened toward the paper */
-.cover-media img { opacity: .78; filter: saturate(.55) contrast(.98) brightness(1.06); }
-.cover-media::after { opacity: .08; }
