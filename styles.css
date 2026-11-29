@@ -2254,3 +2254,11 @@ h2 {
   font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.03em; line-height: 1.04;
   font-optical-sizing: none; font-variation-settings: "opsz" 48, "SOFT" 0, "WONK" 0;
 }
+
+/* Menu easier to see: full ink, a touch larger and bolder, orange underline on hover */
+@media (min-width: 900px) {
+  .site-nav a { color: var(--ink); font-size: 1rem; font-weight: 500; position: relative; }
+  .site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .site-nav a:hover { color: var(--ink); }
+  .site-nav a:hover::after { transform: scaleX(1); }
+}
