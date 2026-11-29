@@ -1889,3 +1889,6 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 #academics { padding-top: 5rem; }
 @media (min-width: 900px) { #academics { padding-top: 7rem; } }
 .story .trio + .story-pair { margin-top: var(--gap); }
+/* A tall 4:5 photo beside a 16:9 one, the same height: 16:9 width = 4:5 width x 1.25 x 16/9 */
+@media (min-width: 900px) { .story-pair.is-mixed.is-wide { grid-template-columns: 1fr 2.222fr; } }
+.story-pair.is-mixed.is-wide .photo:last-child img { aspect-ratio: 16 / 9; }
