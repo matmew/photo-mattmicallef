@@ -1759,3 +1759,12 @@ body { transition: opacity 1s ease; }
 @media (min-width: 900px) {
   .photo-band::after { background: linear-gradient(18deg, rgba(18,18,17,.95) 0%, rgba(18,18,17,.75) 16%, rgba(18,18,17,.3) 34%, rgba(18,18,17,0) 50%); }
 }
+
+/* Photo band, smaller: inside the page margins, about two-thirds wide, centred, rounded like the other photos */
+@media (min-width: 900px) {
+  .photo-band { background: none; width: min(66%, 1100px); margin-inline: auto; border-radius: var(--radius); }
+  .photo-band-media { border-radius: var(--radius); overflow: hidden; }
+  .photo-band::after { border-radius: var(--radius); }
+  .photo-band-inner { padding: 0 3rem 3rem; }
+  .photo-band h2 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); margin-bottom: 1.25rem; }
+}
