@@ -2231,3 +2231,10 @@ h2 em, .statement-text em { color: var(--ink); }
 @media (min-width: 900px) {
   .grad-mix.is-tall { grid-template-columns: 1fr 2fr !important; }
 }
+/* Graduation: the stairs beside four smaller portraits in a 2x2, the same height */
+@media (min-width: 900px) {
+  .grad-mix.is-tall { grid-template-columns: 1fr 1fr !important; align-items: stretch; }
+  .grad-mix.is-tall .grad-mix-portraits { grid-template-columns: 1fr 1fr !important; grid-template-rows: 1fr 1fr; }
+}
+.grad-mix.is-tall .grad-mix-portraits { grid-template-columns: repeat(4, 1fr) !important; }
+@media (min-width: 900px) { .grad-mix.is-tall .grad-mix-portraits { grid-template-columns: 1fr 1fr !important; } }
