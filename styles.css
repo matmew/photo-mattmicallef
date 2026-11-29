@@ -1831,3 +1831,7 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .section-intro { font-size: 1.25rem; line-height: 1.45; color: var(--text); max-width: 46ch; }
 @media (min-width: 900px) { .section-intro { font-size: 1.4rem; } }
 .covered-list li { border-top-width: 2px; }   /* a fine orange rule: colour without weight */
+
+/* Header "Book a shoot": the pure site orange with white text */
+.header-cta { background: var(--accent); color: #fff; font-weight: 600; }
+@media (hover: hover) { .header-cta:hover { background: var(--ink); color: #fff; } }
