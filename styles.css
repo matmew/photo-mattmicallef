@@ -1750,3 +1750,4 @@ body { transition: opacity 1s ease; }
 @media (min-width: 900px) {
   .photo-band::after { height: 75%; background: linear-gradient(to top, rgba(18,18,17,.95) 0%, rgba(18,18,17,.8) 30%, rgba(18,18,17,.35) 65%, rgba(18,18,17,0) 100%); }
 }
+.photo-band-media::after { opacity: .8; }   /* orange multiply at 80% */
