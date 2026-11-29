@@ -2224,3 +2224,5 @@ h2 em, .statement-text em { color: var(--ink); }
 .frame, .photo { background: transparent; }
 .frame img, .grad-mix-portraits .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .grad-mix-portraits .frame { height: 100%; }
+/* Headshots line up with the heading on every screen width */
+@media (min-width: 900px) { #headshots .people { max-width: var(--max) !important; margin-inline: auto !important; } }
