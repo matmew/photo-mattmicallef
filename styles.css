@@ -1746,3 +1746,7 @@ body { transition: opacity 1s ease; }
 /* Balance: the site orange (not apricot), multiplied at partial strength over a moderately punchy black and white */
 .photo-band-media .photo-band-img { filter: grayscale(1) contrast(1.3) brightness(1.08); }
 .photo-band-media::after { background: var(--accent); opacity: .62; }
+/* Stronger dark gradient from the bottom so the line and buttons pop */
+@media (min-width: 900px) {
+  .photo-band::after { height: 75%; background: linear-gradient(to top, rgba(18,18,17,.95) 0%, rgba(18,18,17,.8) 30%, rgba(18,18,17,.35) 65%, rgba(18,18,17,0) 100%); }
+}
