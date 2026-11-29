@@ -1892,3 +1892,9 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 /* A tall 4:5 photo beside a 16:9 one, the same height: 16:9 width = 4:5 width x 1.25 x 16/9 */
 @media (min-width: 900px) { .story-pair.is-mixed.is-wide { grid-template-columns: 1fr 2.222fr; } }
 .story-pair.is-mixed.is-wide .photo:last-child img { aspect-ratio: 16 / 9; }
+/* Trio whose last stacked photo is 16:9 (others 3:2). Side column r = (W - 2.5 gaps) / 2.84375
+   so the big photo's height = 3:2 photo + gap + 16:9 photo. */
+.trio.is-wide-last .photo:last-child img { aspect-ratio: 16 / 9; }
+@media (min-width: 900px) {
+  .trio.is-wide-last { grid-template-columns: 1fr calc((100% - 2.5 * var(--gap)) / 2.84375); }
+}
