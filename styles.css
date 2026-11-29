@@ -2140,3 +2140,25 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 @media (min-width: 900px) { .cover-media img { object-position: 58% 40%; } }
 .cover-media img { object-position: 34% 40%; }   /* the boy with the ball in view */
 @media (min-width: 900px) { .cover-media img { object-position: 30% 40%; } }
+
+/* =========================================================
+   COVER, LAYOUT A (full width): the photo fills the screen behind the text,
+   soft black and white on paper with a hint of orange; text sits at the bottom.
+   (Overrides the split layout above.)
+   ========================================================= */
+.intro-cover { display: flex !important; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 72px); padding: 0 0 2rem !important; }
+.cover-media { position: absolute !important; inset: 0 !important; height: auto !important; z-index: -1 !important; background: var(--paper); grid-column: auto; grid-row: auto; left: 0 !important; }
+.cover-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; opacity: .34; filter: grayscale(1) contrast(1.05) brightness(1.08); object-position: 50% 35%; }
+.cover-media::after { display: block; content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; opacity: .14; }
+.cover-media::before { display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(243,241,236,.9) 0%, rgba(243,241,236,.4) 45%, rgba(243,241,236,0) 75%); }
+.intro-cover .hero-copy { padding-top: 3rem; padding-bottom: 0; }
+.scroll-cue { align-self: center; padding-inline: 0; margin: 2rem 0 0; }
+@media (min-width: 900px) {
+  .intro-cover { min-height: calc(100svh - 84px); padding-bottom: 2.5rem !important; }
+  .intro-cover .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: end; max-width: var(--max); margin: 0 auto; padding: 3rem var(--pad) 0; width: 100%; }
+  .intro-cover .hero-title { font-size: clamp(3.2rem, 5.4vw, 6.5rem); }
+  .intro-cover .hero-foot { margin: 0; max-width: 26rem; padding-bottom: .4rem; }
+  .scroll-cue { grid-column: auto; grid-row: auto; padding-left: 0; margin: 3rem 0 0; }
+  .cover-media img { object-position: 35% 40%; }
+}
