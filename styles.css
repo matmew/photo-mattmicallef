@@ -1849,3 +1849,11 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 /* Pick-one options show a circle (empty, then filled) rather than the "+" of pick-many options */
 .chip input[type="radio"] + span::before { content: "○"; font-size: .8rem; }
 .chip input[type="radio"]:checked + span::before { content: "●"; font-size: .8rem; color: var(--on-accent); }
+
+/* Enquiry on the light paper, like the rest of the page (29 Nov) */
+.enquire { color-scheme: light; --line: #c9c4ba; border-top: 1px solid var(--line); }
+.enquire .send { background: var(--accent); color: #fff; font-weight: 600; }
+@media (hover: hover) {
+  .enquire .send:hover:not(:disabled) { background: var(--ink); color: #fff; }
+}
+.enquire .field-date input::-webkit-calendar-picker-indicator { opacity: .6; }
