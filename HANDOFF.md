@@ -8,7 +8,7 @@ into the website for Matt's own **school event photography business**.
 - Live at photo.mattmicallef.com (Cloudflare Pages project `photo-mattmicallef`, deploys on push to `main`),
   still behind the password gate.
 - Rights: Matt has the College's permission to use the photos.
-- The site is now one page, photos only (no video): hero photos → Events → Professional headshots → Graduation portraits →
+- The site is now one page, photos only (no video): Events → Sport & athletics → Graduation → Professional headshots →
   enquiry form (Groups section removed for now, 29 Nov). "Book a shoot" is the one action everywhere. Audience: school events and marketing managers;
   what they care about: do the photos look good and professional, and how do I contact him.
 - Enquiry form fields: services (chips), school, name, email, phone (optional), message. Emails via Resend

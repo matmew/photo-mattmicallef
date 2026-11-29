@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=218">
+  <link rel="stylesheet" href="styles.css?v=219">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -36,7 +36,7 @@
 
   <!--
     One page for schools: photos first, one action everywhere ("Book a shoot" → the enquiry form at #enquire).
-    Order: hero photos → events → athletics (junior and senior) → photo band → graduation (portraits and the night together) → professional headshots → enquiry form.
+    Order: events → athletics (junior and senior) → photo band → graduation (portraits and the night together) → professional headshots → enquiry form.
     Layout zones (.zone-text / .zone-visual) and bands (.band-dark / .band-accent) work as before: see styles.css.
   -->
 
@@ -49,7 +49,7 @@
     </div>
     <nav id="site-nav" class="site-nav">
       <a href="#events"><span class="nav-num">01</span>Events</a>
-      <a href="#athletics"><span class="nav-num">02</span>Athletics</a>
+      <a href="#athletics"><span class="nav-num">02</span>Sport</a>
       <a href="#graduation"><span class="nav-num">03</span>Graduation</a>
       <a href="#headshots"><span class="nav-num">04</span>Headshots</a>
       <a href="#enquire"><span class="nav-num">05</span>Enquire</a>
@@ -58,31 +58,8 @@
 
   <main id="top">
 
-    <!-- ================= HERO: the headline, the action, then the photos ================= -->
-    <section class="intro">
-      <div class="zone-visual hero-copy">
-        <p class="eyebrow">School photography · Greater Melbourne</p>
-        <h1 class="hero-title">Photos that show your school <em>at its best.</em></h1>
-        <div class="hero-foot">
-          <p class="hero-sub">Events, headshots and large group photos, shot by a photographer who knows a school’s cadence and priorities, and delivered fast.</p>
-          <div class="cta-row">
-            <a href="#enquire" class="btn">Book a shoot <span aria-hidden="true">→</span></a>
-            <button type="button" class="btn btn-ghost call-btn" data-call>Call now</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Three of the strongest: one large, two stacked beside it (side by side under it on phones) -->
-      <div class="zone-visual bleed hero-mosaic" data-gallery>
-        <figure class="photo hero-main">
-          <img src="images/photo/events/event-26-c.jpg" srcset="images/photo/events/480/event-26-c.jpg 480w, images/photo/events/960/event-26-c.jpg 960w, images/photo/events/event-26-c.jpg 1414w" sizes="(min-width: 900px) 66vw, 100vw" alt="Students in yellow house shirts pulling hard in a tug of war" width="1414" height="942" fetchpriority="high">
-        </figure>
-        <figure class="photo"><img src="images/photo/events/event-103-c.jpg" srcset="images/photo/events/480/event-103-c.jpg 480w, images/photo/events/960/event-103-c.jpg 960w, images/photo/events/event-103-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Batter waiting for the ball at the crease" width="1600" height="1066"></figure>
-        <figure class="photo">
-          <img src="images/photo/events/event-01-c.jpg" srcset="images/photo/events/480/event-01-c.jpg 480w, images/photo/events/960/event-01-c.jpg 960w, images/photo/events/event-01-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Secondary student in a grey blazer speaking into a microphone in front of a packed assembly" width="1600" height="1066">
-        </figure>
-      </div>
-    </section>
+    <!-- Hero removed 29 Nov (Matt): the page opens on the work. The headline stays for search engines and screen readers. -->
+    <h1 class="visually-hidden">School photography in Greater Melbourne: events, sport and athletics, graduation and headshots.</h1>
 
     <!-- ================= 01 EVENTS ================= -->
     <section id="events" class="work">
@@ -94,21 +71,24 @@
         </div>
       </div>
       <div class="story" data-gallery>
-        <div class="zone-visual story-lead"><figure class="photo story-wide"><img src="images/photo/events/event-054-c.jpg" srcset="images/photo/events/480/event-054-c.jpg 480w, images/photo/events/960/event-054-c.jpg 960w, images/photo/events/event-054-c.jpg 1600w" sizes="(min-width: 900px) 62vw, 100vw" alt="Presenter in a lab coat running a science demonstration for children" width="1600" height="1066" loading="lazy"></figure></div>
+        <div class="zone-visual trio">
+          <figure class="photo trio-main"><img src="images/photo/events/event-054-c.jpg" srcset="images/photo/events/480/event-054-c.jpg 480w, images/photo/events/960/event-054-c.jpg 960w, images/photo/events/event-054-c.jpg 1600w" sizes="(min-width: 900px) 62vw, 100vw" alt="Presenter in a lab coat running a science demonstration for children" width="1600" height="1066" loading="lazy"></figure>
+          <figure class="photo"><img src="images/photo/events/event-01-c.jpg" srcset="images/photo/events/480/event-01-c.jpg 480w, images/photo/events/960/event-01-c.jpg 960w, images/photo/events/event-01-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Secondary student in a grey blazer speaking into a microphone in front of a packed assembly" width="1600" height="1066" loading="lazy"></figure>
+          <figure class="photo"><img src="images/photo/events/event-078.jpg" srcset="images/photo/events/480/event-078.jpg 480w, images/photo/events/960/event-078.jpg 960w, images/photo/events/event-078.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Girls in red and white traditional dress performing" width="1600" height="1066" loading="lazy"></figure>
+        </div>
         <div class="zone-visual story-pair">
           <figure class="photo"><img src="images/photo/events/event-055-c.jpg" srcset="images/photo/events/480/event-055-c.jpg 480w, images/photo/events/960/event-055-c.jpg 960w, images/photo/events/event-055-c.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" alt="Girl looking through a yellow toy camera" width="1600" height="1066" loading="lazy"></figure>
           <figure class="photo"><img src="images/photo/events/event-091-c.jpg" srcset="images/photo/events/480/event-091-c.jpg 480w, images/photo/events/960/event-091-c.jpg 960w, images/photo/events/event-091-c.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" alt="Girl concentrating as she assembles a wooden model" width="1600" height="1066" loading="lazy"></figure>
         </div>
-        <div class="zone-visual story-inset"><figure class="photo"><img src="images/photo/events/event-078.jpg" srcset="images/photo/events/480/event-078.jpg 480w, images/photo/events/960/event-078.jpg 960w, images/photo/events/event-078.jpg 1600w" sizes="(min-width: 900px) 62vw, 100vw" alt="Girls in red and white traditional dress performing" width="1600" height="1066" loading="lazy"></figure></div>
       </div>
     </section>
 
-    <!-- ================= 02 ATHLETICS: junior and senior together ================= -->
+    <!-- ================= 02 SPORT & ATHLETICS: junior and senior together ================= -->
     <section id="athletics" class="work">
       <div class="zone-text section-head">
         <div class="zone-label"><p class="section-num">02</p></div>
         <div class="zone-body">
-          <h2>Athletics</h2>
+          <h2>Sport &amp; athletics</h2>
           <p class="section-intro">From the junior carnival to the senior track. Fast, sharp and full of effort.</p>
         </div>
       </div>
@@ -133,7 +113,7 @@
         <div class="zone-visual trio">
           <figure class="photo trio-main"><img src="images/photo/events/event-27-c.jpg" srcset="images/photo/events/480/event-27-c.jpg 480w, images/photo/events/960/event-27-c.jpg 960w, images/photo/events/event-27-c.jpg 1600w" sizes="(min-width: 900px) 62vw, 100vw" alt="Boys in house colours sprinting along a running track" width="1600" height="1066" loading="lazy"></figure>
           <figure class="photo"><img src="images/photo/events/athletics-sack-race.jpg" srcset="images/photo/events/480/athletics-sack-race.jpg 480w, images/photo/events/960/athletics-sack-race.jpg 960w, images/photo/events/athletics-sack-race.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Primary student in a yellow house shirt mid-jump in a sack race, curls flying" width="1600" height="1066" loading="lazy"></figure>
-          <figure class="photo"><img src="images/photo/events/event-24.jpg" srcset="images/photo/events/480/event-24.jpg 480w, images/photo/events/960/event-24.jpg 960w, images/photo/events/event-24.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Students racing across inflatable obstacles on the oval" width="1600" height="1066" loading="lazy"></figure>
+          <figure class="photo"><img src="images/photo/events/event-103-c.jpg" srcset="images/photo/events/480/event-103-c.jpg 480w, images/photo/events/960/event-103-c.jpg 960w, images/photo/events/event-103-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Batter waiting for the ball at the crease" width="1600" height="1066" loading="lazy"></figure>
         </div>
         <div class="zone-visual story-pair">
           <figure class="photo"><img src="images/photo/events/athletics-sprint.jpg" srcset="images/photo/events/480/athletics-sprint.jpg 480w, images/photo/events/960/athletics-sprint.jpg 960w, images/photo/events/athletics-sprint.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" alt="Primary student in a green house shirt sprinting across the oval between cones" width="1600" height="1066" loading="lazy"></figure>
@@ -141,7 +121,7 @@
         </div>
       </div>
           <div class="zone-visual section-cta">
-        <a href="#enquire" class="btn" data-service="Athletics">Book your carnival <span aria-hidden="true">→</span></a>
+        <a href="#enquire" class="btn" data-service="Sport &amp; athletics">Book your carnival <span aria-hidden="true">→</span></a>
         <button type="button" class="btn btn-ghost" data-call>Call now</button>
       </div>
     </section>
@@ -241,7 +221,7 @@
             <legend>What do you need?</legend>
             <div class="chip-row">
               <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Athletics"><span>Athletics</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
               <label class="chip"><input type="checkbox" name="services" value="Graduation"><span>Graduation</span></label>
               <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
               <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>

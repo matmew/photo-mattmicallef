@@ -1789,3 +1789,8 @@ body { transition: opacity 1s ease; }
   .trio .trio-main { grid-column: 1; grid-row: 1 / 3; }
 }
 .trio + .story-pair { margin-top: var(--gap); }
+
+/* Hidden but readable by search engines and screen readers */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#events { padding-top: 3rem; }
+@media (min-width: 900px) { #events { padding-top: 4.5rem; } }
