@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=204">
+  <link rel="stylesheet" href="styles.css?v=205">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -36,7 +36,7 @@
 
   <!--
     One page for schools: photos first, one action everywhere ("Book a shoot" → the enquiry form at #enquire).
-    Order: hero photos → events → headshots & portraits → enquiry form. (Groups section removed for now; photos stay in images/photo/.)
+    Order: hero photos → events (a few, given room) → photo band → headshots & portraits → enquiry form. (Groups section removed for now; photos stay in images/photo/.)
     Layout zones (.zone-text / .zone-visual) and bands (.band-dark / .band-accent) work as before: see styles.css.
   -->
 
@@ -75,9 +75,7 @@
         <figure class="photo hero-main">
           <img src="images/photo/events/event-26-c.jpg" srcset="images/photo/events/480/event-26-c.jpg 480w, images/photo/events/960/event-26-c.jpg 960w, images/photo/events/event-26-c.jpg 1414w" sizes="(min-width: 900px) 66vw, 100vw" alt="Students in yellow house shirts pulling hard in a tug of war" width="1414" height="942" fetchpriority="high">
         </figure>
-        <figure class="photo">
-          <img src="images/photo/events/event-093-c.jpg" srcset="images/photo/events/480/event-093-c.jpg 480w, images/photo/events/960/event-093-c.jpg 960w, images/photo/events/event-093-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Three girls in hijabs smiling in a corridor" width="1600" height="1066">
-        </figure>
+        <figure class="photo"><img src="images/photo/events/event-103-c.jpg" srcset="images/photo/events/480/event-103-c.jpg 480w, images/photo/events/960/event-103-c.jpg 960w, images/photo/events/event-103-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Batter waiting for the ball at the crease" width="1600" height="1066"></figure>
         <figure class="photo">
           <img src="images/photo/events/event-01-c.jpg" srcset="images/photo/events/480/event-01-c.jpg 480w, images/photo/events/960/event-01-c.jpg 960w, images/photo/events/event-01-c.jpg 1600w" sizes="(min-width: 900px) 33vw, 50vw" alt="Secondary student in a grey blazer speaking into a microphone in front of a packed assembly" width="1600" height="1066">
         </figure>
@@ -93,241 +91,25 @@
           <p class="section-intro">Assemblies, carnivals, graduations, guest visits and themed days. Not just who was there, but how it felt and what it meant.</p>
         </div>
       </div>
-      <article class="series series-first">
-        <!-- Masonry: every photo at its own shape. script.js places each in the shortest column, in reading order. -->
-        <div class="zone-visual masonry" data-gallery data-steps="12,30">
-          <figure class="photo">
-            <img src="images/photo/events/event-02-c.jpg" srcset="images/photo/events/480/event-02-c.jpg 480w, images/photo/events/960/event-02-c.jpg 960w, images/photo/events/event-02-c.jpg 1280w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Young students cheering as confetti and balloons fall around a teacher in a classroom" width="1280" height="1600" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-04-c.jpg" srcset="images/photo/events/480/event-04-c.jpg 480w, images/photo/events/960/event-04-c.jpg 960w, images/photo/events/event-04-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Teacher leaning over a student in a white hijab as she works on Arabic calligraphy" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-07-c.jpg" srcset="images/photo/events/480/event-07-c.jpg 480w, images/photo/events/event-07-c.jpg 560w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Year 9 boys in blazers cooking and serving at a food stall" width="560" height="373" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-08-c.jpg" srcset="images/photo/events/480/event-08-c.jpg 480w, images/photo/events/960/event-08-c.jpg 960w, images/photo/events/event-08-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Bearded scholar in a white turban seated in an armchair, speaking at a lecture" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-09-tall.jpg" srcset="images/photo/events/480/event-09-tall.jpg 480w, images/photo/events/960/event-09-tall.jpg 960w, images/photo/events/event-09-tall.jpg 1280w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students and teachers wheeling suitcases out of the College on the way to camp" width="1280" height="1600" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-17-c.jpg" srcset="images/photo/events/480/event-17-c.jpg 480w, images/photo/events/960/event-17-c.jpg 960w, images/photo/events/event-17-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student and teacher standing beside a lectern with the College crest" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-18-tall.jpg" srcset="images/photo/events/480/event-18-tall.jpg 480w, images/photo/events/960/event-18-tall.jpg 960w, images/photo/events/event-18-tall.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Young boy concentrating as he builds with coloured blocks at a desk" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-19.jpg" srcset="images/photo/events/480/event-19.jpg 480w, images/photo/events/960/event-19.jpg 960w, images/photo/events/event-19.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Child riding a camel against a clear blue sky" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-24.jpg" srcset="images/photo/events/480/event-24.jpg 480w, images/photo/events/960/event-24.jpg 960w, images/photo/events/event-24.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students racing across inflatable obstacles on the oval" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-25-c.jpg" srcset="images/photo/events/480/event-25-c.jpg 480w, images/photo/events/960/event-25-c.jpg 960w, images/photo/events/event-25-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Primary student in yellow mid-race in a sack race on the grass" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-27-c.jpg" srcset="images/photo/events/480/event-27-c.jpg 480w, images/photo/events/960/event-27-c.jpg 960w, images/photo/events/event-27-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Boys in house colours sprinting along a running track" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-28-c.jpg" srcset="images/photo/events/480/event-28-c.jpg 480w, images/photo/events/960/event-28-c.jpg 960w, images/photo/events/event-28-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students leaning back and straining in a tug of war on the track" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-29-c.jpg" srcset="images/photo/events/480/event-29-c.jpg 480w, images/photo/events/960/event-29-c.jpg 960w, images/photo/events/event-29-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Secondary girls in maroon and tartan sitting together on outdoor steps" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-31-c.jpg" srcset="images/photo/events/480/event-31-c.jpg 480w, images/photo/events/960/event-31-c.jpg 960w, images/photo/events/event-31-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls in white hijabs working on tablets at a classroom table" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-33-c.jpg" srcset="images/photo/events/480/event-33-c.jpg 480w, images/photo/events/960/event-33-c.jpg 960w, images/photo/events/event-33-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Teacher in a white hijab helping two secondary students with their work" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-34-c.jpg" srcset="images/photo/events/480/event-34-c.jpg 480w, images/photo/events/960/event-34-c.jpg 960w, images/photo/events/event-34-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Secondary girls in maroon hijabs reading in the library" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-35-c.jpg" srcset="images/photo/events/480/event-35-c.jpg 480w, images/photo/events/960/event-35-c.jpg 960w, images/photo/events/event-35-c.jpg 1038w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students in traditional dress holding flags at a cultural parade" width="1038" height="1297" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-36-tall.jpg" srcset="images/photo/events/480/event-36-tall.jpg 480w, images/photo/events/960/event-36-tall.jpg 960w, images/photo/events/event-36-tall.jpg 1090w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Two Year 12 students in hijabs and varsity jackets laughing on a spinning carnival ride" width="1090" height="1363" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-041-c.jpg" srcset="images/photo/events/480/event-041-c.jpg 480w, images/photo/events/960/event-041-c.jpg 960w, images/photo/events/event-041-c.jpg 1005w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student throwing a ball across pink and black trampolines" width="1005" height="1256" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-042-c.jpg" srcset="images/photo/events/480/event-042-c.jpg 480w, images/photo/events/960/event-042-c.jpg 960w, images/photo/events/event-042-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students and a parent browsing children’s books at a book fair stall" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-044-c.jpg" srcset="images/photo/events/480/event-044-c.jpg 480w, images/photo/events/960/event-044-c.jpg 960w, images/photo/events/event-044-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Young boys holding up picture books at a book fair" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-045-c.jpg" srcset="images/photo/events/480/event-045-c.jpg 480w, images/photo/events/960/event-045-c.jpg 960w, images/photo/events/event-045-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Speaker in a dark jacket mid-gesture against a leafy backdrop" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-047-c.jpg" srcset="images/photo/events/480/event-047-c.jpg 480w, images/photo/events/960/event-047-c.jpg 960w, images/photo/events/event-047-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Group of men in suits walking across the College grounds" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-052-c.jpg" srcset="images/photo/events/480/event-052-c.jpg 480w, images/photo/events/960/event-052-c.jpg 960w, images/photo/events/event-052-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Year 12 boys writing in a book beside a 2026 sign" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-053-c.jpg" srcset="images/photo/events/480/event-053-c.jpg 480w, images/photo/events/960/event-053-c.jpg 960w, images/photo/events/event-053-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Primary students in white and maroon lined up with their teacher" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-054-c.jpg" srcset="images/photo/events/480/event-054-c.jpg 480w, images/photo/events/960/event-054-c.jpg 960w, images/photo/events/event-054-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Presenter in a lab coat running a science demonstration for children" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-055-c.jpg" srcset="images/photo/events/480/event-055-c.jpg 480w, images/photo/events/960/event-055-c.jpg 960w, images/photo/events/event-055-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girl looking through a yellow toy camera" width="1600" height="1065" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-056-c.jpg" srcset="images/photo/events/480/event-056-c.jpg 480w, images/photo/events/960/event-056-c.jpg 960w, images/photo/events/event-056-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student in a grey suit speaking into a microphone on stage" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-058.jpg" srcset="images/photo/events/480/event-058.jpg 480w, images/photo/events/960/event-058.jpg 960w, images/photo/events/event-058.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Teacher helping young girls with a craft activity" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-060-c.jpg" srcset="images/photo/events/480/event-060-c.jpg 480w, images/photo/events/960/event-060-c.jpg 960w, images/photo/events/event-060-c.jpg 1005w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Teacher dressed in a waistcoat and bowler hat beside a book display" width="1005" height="1256" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-062-c.jpg" srcset="images/photo/events/480/event-062-c.jpg 480w, images/photo/events/960/event-062-c.jpg 960w, images/photo/events/event-062-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Guest in a suit signing papers at a table as a student watches" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-065-c.jpg" srcset="images/photo/events/480/event-065-c.jpg 480w, images/photo/events/960/event-065-c.jpg 960w, images/photo/events/event-065-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students sprinting across the grass" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-067-c.jpg" srcset="images/photo/events/480/event-067-c.jpg 480w, images/photo/events/960/event-067-c.jpg 960w, images/photo/events/event-067-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students in red running a relay on the grass" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-071-c.jpg" srcset="images/photo/events/480/event-071-c.jpg 480w, images/photo/events/960/event-071-c.jpg 960w, images/photo/events/event-071-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girl sprinting on the running track" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-074.jpg" srcset="images/photo/events/480/event-074.jpg 480w, images/photo/events/960/event-074.jpg 960w, images/photo/events/event-074.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Teacher kneeling to help young boys at their desks" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-077.jpg" srcset="images/photo/events/480/event-077.jpg 480w, images/photo/events/960/event-077.jpg 960w, images/photo/events/event-077.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students in matching outfits on stage under balloons" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-078.jpg" srcset="images/photo/events/480/event-078.jpg 480w, images/photo/events/960/event-078.jpg 960w, images/photo/events/event-078.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls in red and white traditional dress performing" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-132.jpg" srcset="images/photo/events/480/event-132.jpg 480w, images/photo/events/960/event-132.jpg 960w, images/photo/events/event-132.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="A smiling teacher in a pink hijab and embroidered red outfit leads a line of girls in matching red and gold dresses and hats across the grass" width="1600" height="1065" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-080-c.jpg" srcset="images/photo/events/480/event-080-c.jpg 480w, images/photo/events/960/event-080-c.jpg 960w, images/photo/events/event-080-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Women and girls in hijabs clapping at an evening event" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-085.jpg" srcset="images/photo/events/480/event-085.jpg 480w, images/photo/events/960/event-085.jpg 960w, images/photo/events/event-085.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Two graduates in caps and stoles laughing together" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-087-c.jpg" srcset="images/photo/events/480/event-087-c.jpg 480w, images/photo/events/960/event-087-c.jpg 960w, images/photo/events/event-087-c.jpg 1091w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Graduate in a black gown walking down a red carpet" width="1091" height="1364" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-131.jpg" srcset="images/photo/events/480/event-131.jpg 480w, images/photo/events/960/event-131.jpg 960w, images/photo/events/event-131.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Graduates in caps, grey hijabs and maroon stoles clapping on stage in front of the College backdrop, students seated in the foreground" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-091-c.jpg" srcset="images/photo/events/480/event-091-c.jpg 480w, images/photo/events/960/event-091-c.jpg 960w, images/photo/events/event-091-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girl concentrating as she assembles a wooden model" width="1600" height="1065" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-092.jpg" srcset="images/photo/events/480/event-092.jpg 480w, images/photo/events/960/event-092.jpg 960w, images/photo/events/event-092.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls in pink and blue hijabs working on the floor" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-095-c.jpg" srcset="images/photo/events/480/event-095-c.jpg 480w, images/photo/events/960/event-095-c.jpg 960w, images/photo/events/event-095-c.jpg 1005w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls drawing at a table covered in coloured pencils" width="1005" height="1256" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-100-c-c.jpg" srcset="images/photo/events/480/event-100-c-c.jpg 480w, images/photo/events/960/event-100-c-c.jpg 960w, images/photo/events/event-100-c-c.jpg 1025w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Young boy in a firefighter’s helmet running with a hose" width="1025" height="1282" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-101-c.jpg" srcset="images/photo/events/480/event-101-c.jpg 480w, images/photo/events/960/event-101-c.jpg 960w, images/photo/events/event-101-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student reaching into a wetland pond to collect a sample" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-103-c.jpg" srcset="images/photo/events/480/event-103-c.jpg 480w, images/photo/events/960/event-103-c.jpg 960w, images/photo/events/event-103-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Batter waiting for the ball at the crease" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-106-c.jpg" srcset="images/photo/events/480/event-106-c.jpg 480w, images/photo/events/960/event-106-c.jpg 960w, images/photo/events/event-106-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students running across the pitch during a match" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-107-c.jpg" srcset="images/photo/events/480/event-107-c.jpg 480w, images/photo/events/event-107-c.jpg 714w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girl in a white hijab reciting into a microphone" width="714" height="893" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-137.jpg" srcset="images/photo/events/480/event-137.jpg 480w, images/photo/events/960/event-137.jpg 960w, images/photo/events/event-137.jpg 1405w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Five girls in floral dresses and peach hijabs singing into microphones, holding red roses, at the Quranic competitions" width="1405" height="935" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-139-c.jpg" srcset="images/photo/events/480/event-139-c.jpg 480w, images/photo/events/event-139-c.jpg 788w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girl in a white hijab looking down at a bouquet of red roses on stage at the Quranic competitions" width="788" height="985" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-109.jpg" srcset="images/photo/events/480/event-109.jpg 480w, images/photo/events/960/event-109.jpg 960w, images/photo/events/event-109.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="The College’s modern building beside a green field" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-111.jpg" srcset="images/photo/events/480/event-111.jpg 480w, images/photo/events/960/event-111.jpg 960w, images/photo/events/event-111.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students and teachers with a camel in the courtyard" width="1600" height="1065" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-113-c.jpg" srcset="images/photo/events/480/event-113-c.jpg 480w, images/photo/events/960/event-113-c.jpg 960w, images/photo/events/event-113-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Girls football team in a huddle on the field" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-114-c.jpg" srcset="images/photo/events/480/event-114-c.jpg 480w, images/photo/events/960/event-114-c.jpg 960w, images/photo/events/event-114-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Teachers working together on laptops at a table" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-115-c.jpg" srcset="images/photo/events/480/event-115-c.jpg 480w, images/photo/events/960/event-115-c.jpg 960w, images/photo/events/event-115-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students in white hijabs using a microscope" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-116.jpg" srcset="images/photo/events/480/event-116.jpg 480w, images/photo/events/960/event-116.jpg 960w, images/photo/events/event-116.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student working on a laptop" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-117-c-c.jpg" srcset="images/photo/events/480/event-117-c-c.jpg 480w, images/photo/events/960/event-117-c-c.jpg 960w, images/photo/events/event-117-c-c.jpg 1504w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Two boys in maroon jumpers studying together" width="1504" height="1003" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-119-c.jpg" srcset="images/photo/events/480/event-119-c.jpg 480w, images/photo/events/960/event-119-c.jpg 960w, images/photo/events/event-119-c.jpg 1280w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Man in a fez and traditional dress talking with students" width="1280" height="1600" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-120.jpg" srcset="images/photo/events/480/event-120.jpg 480w, images/photo/events/960/event-120.jpg 960w, images/photo/events/event-120.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Secondary students writing at their desks" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-123.jpg" srcset="images/photo/events/480/event-123.jpg 480w, images/photo/events/960/event-123.jpg 960w, images/photo/events/event-123.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="The College’s colourful timber-clad building" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-124.jpg" srcset="images/photo/events/480/event-124.jpg 480w, images/photo/events/960/event-124.jpg 960w, images/photo/events/event-124.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Drone view of students playing on blue and green courts" width="1600" height="1199" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-133.jpg" srcset="images/photo/events/480/event-133.jpg 480w, images/photo/events/960/event-133.jpg 960w, images/photo/events/event-133.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Drone view over the College campus: a curved timber-clad building in front, the covered courts and sports fields behind" width="1600" height="899" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-136.jpg" srcset="images/photo/events/480/event-136.jpg 480w, images/photo/events/960/event-136.jpg 960w, images/photo/events/event-136.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Top-down drone view of the playground: chessboards, a number grid and colourful games painted on green turf and paving, shaded by trees" width="1600" height="900" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-125-tall.jpg" srcset="images/photo/events/480/event-125-tall.jpg 480w, images/photo/events/960/event-125-tall.jpg 960w, images/photo/events/event-125-tall.jpg 1280w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student in a harness and Crocs climbing a sandstone-textured climbing wall, seen from below" width="1280" height="1600" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-126.jpg" srcset="images/photo/events/480/event-126.jpg 480w, images/photo/events/960/event-126.jpg 960w, images/photo/events/event-126.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Boy concentrating on his work at his desk" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-127-c.jpg" srcset="images/photo/events/480/event-127-c.jpg 480w, images/photo/events/960/event-127-c.jpg 960w, images/photo/events/event-127-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="The College’s bright student lounge with round tables" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-128-c.jpg" srcset="images/photo/events/480/event-128-c.jpg 480w, images/photo/events/960/event-128-c.jpg 960w, images/photo/events/event-128-c.jpg 1280w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Student choosing a book from the library shelves" width="1280" height="1600" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-129.jpg" srcset="images/photo/events/480/event-129.jpg 480w, images/photo/events/960/event-129.jpg 960w, images/photo/events/event-129.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students performing in costume on a dark stage" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-048-c.jpg" srcset="images/photo/events/480/event-048-c.jpg 480w, images/photo/events/960/event-048-c.jpg 960w, images/photo/events/event-048-c.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Guests and staff holding an Australian flag in a courtyard" width="1600" height="1066" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-134.jpg" srcset="images/photo/events/480/event-134.jpg 480w, images/photo/events/960/event-134.jpg 960w, images/photo/events/event-134.jpg 1600w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Students in maroon hijabs and blazers sitting together on a grassy slope, writing in their notebooks" width="1600" height="1067" loading="lazy">
-          </figure>
-          <figure class="photo">
-            <img src="images/photo/events/event-135.jpg" srcset="images/photo/events/480/event-135.jpg 480w, images/photo/events/960/event-135.jpg 960w, images/photo/events/event-135.jpg 1200w" sizes="(min-width: 1200px) 24vw, (min-width: 900px) 31vw, (min-width: 600px) 25vw, 34vw" alt="Rows of students in white hijabs and grey blazers listening intently, one smiling in the foreground" width="1200" height="800" loading="lazy">
-          </figure>
+      <!-- Events: a few photos, each given room. One full width, a pair, then one set in from the edge. -->
+      <div class="story" data-gallery>
+        <div class="zone-visual bleed"><figure class="photo story-wide"><img src="images/photo/events/event-085.jpg" srcset="images/photo/events/480/event-085.jpg 480w, images/photo/events/960/event-085.jpg 960w, images/photo/events/event-085.jpg 1600w" sizes="100vw" alt="Two graduates in caps and stoles laughing together" width="1600" height="1066" loading="lazy"></figure></div>
+        <div class="zone-visual story-pair">
+          <figure class="photo"><img src="images/photo/events/event-27-c.jpg" srcset="images/photo/events/480/event-27-c.jpg 480w, images/photo/events/960/event-27-c.jpg 960w, images/photo/events/event-27-c.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" alt="Boys in house colours sprinting along a running track" width="1600" height="1066" loading="lazy"></figure>
+          <figure class="photo"><img src="images/photo/events/event-24.jpg" srcset="images/photo/events/480/event-24.jpg 480w, images/photo/events/960/event-24.jpg 960w, images/photo/events/event-24.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" alt="Students racing across inflatable obstacles on the oval" width="1600" height="1066" loading="lazy"></figure>
         </div>
-        <!-- Phones only: the grid opens with 12 photos, then 30, then everything (data-steps above; layoutMasonry in script.js) -->
-        <button class="load-more" type="button" hidden>Load more <span class="load-more-count"></span></button>
-      </article>
+        <div class="zone-visual story-inset"><figure class="photo"><img src="images/photo/events/event-044-c.jpg" srcset="images/photo/events/480/event-044-c.jpg 480w, images/photo/events/960/event-044-c.jpg 960w, images/photo/events/event-044-c.jpg 1600w" sizes="(min-width: 900px) 66vw, 100vw" alt="Young boys holding up picture books at a book fair" width="1600" height="1066" loading="lazy"></figure></div>
+      </div>
     </section>
 
-    <!-- ================= CTA BAND ================= -->
-    <section class="cta-band band-accent" aria-label="Book a shoot">
-      <div class="zone-visual cta-band-inner">
-        <h2>Got an event coming up?</h2>
+    <!-- ================= PHOTO BAND: the line from the brief, over a full-width photo ================= -->
+    <section class="photo-band" aria-label="Book a shoot">
+      <img class="photo-band-img" src="images/photo/events/event-113-c.jpg" srcset="images/photo/events/480/event-113-c.jpg 480w, images/photo/events/960/event-113-c.jpg 960w, images/photo/events/event-113-c.jpg 1600w" sizes="100vw" alt="" width="1600" height="1066" loading="lazy">
+      <div class="zone-visual photo-band-inner">
+        <h2>It’s not just a photo. <em>It’s how the day felt.</em></h2>
         <div class="cta-row">
-          <a href="#enquire" class="btn btn-light">Check availability <span aria-hidden="true">→</span></a>
-          <button type="button" class="btn btn-ghost btn-ghost-light call-btn" data-call>Call us</button>
+          <a href="#enquire" class="btn">Check availability <span aria-hidden="true">→</span></a>
+          <button type="button" class="btn btn-ghost btn-ghost-light" data-call>Call us</button>
         </div>
       </div>
     </section>
@@ -342,84 +124,16 @@
         </div>
       </div>
 
-      <article class="series series-first">
-        <header class="zone-text series-head">
-          <div class="zone-label"><p class="eyebrow">Staff</p></div>
-          <div class="zone-body"><h3>Leadership headshots</h3></div>
-        </header>
-        <div class="portrait-ribbon is-square" data-gallery data-drag-scroll data-exif="f/5.6 | 1/200 | ISO 100" data-lighting="2 × Godox AD600 Pro II" tabindex="0" aria-label="Headshots, scroll sideways for more">
-          <figure class="frame">
-            <img src="images/photo/headshot-01.jpg" alt="Smiling bald man with a grey-flecked beard in a blue check suit, pink shirt and pocket square" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-02.jpg?v=2" alt="Smiling man with short dark hair in a navy suit, white shirt and dotted tie" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-03.jpg" alt="Smiling man with a short beard in a lilac shirt and black tie" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-04.jpg" alt="Woman in a mint hijab and pale check blazer with a gentle smile" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-05.jpg" alt="Man with a full dark beard in a grey suit, laughing" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-06.jpg" alt="Man with a grey beard in a navy suit and burgundy tie, steady gaze" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-07.jpg?v=2" alt="Woman in a pale pink hijab and cream jumper, smiling" width="1200" height="1200" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/headshot-08.jpg" alt="Man with a dark beard in a navy suit and check shirt, smiling" width="1200" height="1200" loading="lazy">
-          </figure>
+      <div class="zone-visual people">
+        <div class="people-row is-square" data-gallery data-exif="f/5.6 | 1/200 | ISO 100" data-lighting="2 × Godox AD600 Pro II">
+          <figure class="frame"><img src="images/photo/headshot-01.jpg" alt="Smiling bald man with a grey-flecked beard in a blue check suit, pink shirt and pocket square" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-04.jpg" alt="Woman in a mint hijab and pale check blazer with a gentle smile" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-02.jpg?v=2" alt="Smiling man with short dark hair in a navy suit, white shirt and dotted tie" width="1200" height="1200" loading="lazy"></figure>
         </div>
-      </article>
-
-      <article class="series">
-        <header class="zone-text series-head">
-          <div class="zone-label"><p class="eyebrow">Students</p></div>
-          <div class="zone-body"><h3>Graduation portraits</h3></div>
-        </header>
-        <!-- Ribbon: one row, scrolls sideways (swipe, trackpad, or drag with the mouse) -->
-        <div class="portrait-ribbon" data-gallery data-drag-scroll data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II" tabindex="0" aria-label="Graduation portraits, scroll sideways for more">
-          <figure class="frame">
-            <img src="images/photo/portrait-01.jpg" alt="Graduate in grey hijab and maroon stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/portrait-05.jpg" alt="Graduate in grey hijab and blue stole with a wide smile" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/portrait-03.jpg" alt="Graduate in grey hijab and maroon stole smiling warmly" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/portrait-04.jpg" alt="Graduate in cap and maroon stole with a calm, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/portrait-02.jpg" alt="Graduate in cap with blue tassel and blue stole, steady and serious, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame">
-            <img src="images/photo/portrait-06.jpg" alt="Graduate with curly hair, cap and maroon stole, smiling slightly" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100">
-            <img src="images/photo/portrait-07.jpg" alt="Graduate in grey hijab and blue stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100">
-            <img src="images/photo/portrait-11.jpg" alt="Graduate with curly hair and a short beard, cap and maroon stole, smiling, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100">
-            <img src="images/photo/portrait-08.jpg" alt="Graduate in grey hijab and maroon stole with a soft smile, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100">
-            <img src="images/photo/portrait-10.jpg" alt="Graduate in light grey hijab and blue stole with a calm expression, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100">
-            <img src="images/photo/portrait-12.jpg" alt="Graduate in cap and maroon stole with a steady, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100">
-            <img src="images/photo/portrait-09.jpg" alt="Graduate in light grey hijab and maroon stole with a gentle smile, holding a diploma tube" width="1600" height="2000" loading="lazy">
-          </figure>
+        <p class="people-label eyebrow">Staff headshots</p>
+        <div class="people-row" data-gallery data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II">
+          <figure class="frame"><img src="images/photo/portrait-02.jpg" alt="Graduate in cap with blue tassel and blue stole, steady and serious, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-01.jpg" alt="Graduate in grey hijab and maroon stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-04.jpg" alt="Graduate in cap and maroon stole with a calm, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure>
         </div>
-      </article>
+        <p class="people-label eyebrow">Graduation portraits</p>
+      </div>
     </section>
 
 

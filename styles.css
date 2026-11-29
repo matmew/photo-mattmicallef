@@ -1570,3 +1570,51 @@ body { transition: opacity 1s ease; }
   .enquire .btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
   .enquire .send:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
 }
+
+/* =========================================================
+   EDITORIAL PHOTO LAYOUT (29 Nov): fewer photos, each given room
+   ========================================================= */
+/* Events story: one full width, a pair, one set in from the left edge */
+.story { display: grid; gap: var(--gap); }
+.story .photo { flex: none; border-radius: var(--radius); }
+.story .photo img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.story-wide img { max-height: 88vh; }
+.story-pair { display: grid; gap: var(--gap); }
+@media (min-width: 900px) {
+  .story { gap: calc(var(--gap) * 4); }
+  .story .zone-visual.bleed { padding-inline: var(--gap); }
+  .story-pair { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .story-inset { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .story-inset .photo { grid-column: 5 / 13; }
+}
+
+/* Photo band: the line from the brief over a full-width photo */
+.photo-band {
+  position: relative;
+  isolation: isolate;
+  min-height: 78vh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: 4rem !important;
+  color: var(--paper);
+  overflow: hidden;
+  margin-top: 5rem;
+}
+.photo-band-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.photo-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(18,18,17,.82) 0%, rgba(18,18,17,.35) 55%, rgba(18,18,17,.1) 100%); }
+.photo-band h2 { max-width: 15ch; margin-bottom: 1.75rem; }
+.photo-band h2 em { color: var(--accent); }
+.photo-band .btn-ghost-light { color: var(--paper); }
+@media (hover: hover) { .photo-band .btn-ghost-light:hover { background: var(--paper); color: var(--ink); } }
+@media (min-width: 900px) { .photo-band { min-height: 92vh; padding-block: 6rem !important; margin-top: 8rem; } }
+
+/* People: three across, no scrolling. Headshots square, portraits 4:5. */
+.people-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.people-row .frame img { aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; }
+.people-row.is-square .frame img { aspect-ratio: 1 / 1; }
+.people-label { margin: .9rem 0 3rem; }
+.people-label:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .people-row { gap: calc(var(--gap) * 2); }
+  .people-label { margin: 1.1rem 0 5rem; }
+}
