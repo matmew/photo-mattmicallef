@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=228">
+  <link rel="stylesheet" href="styles.css?v=229">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -225,17 +225,6 @@
           <p class="email-alt"><span>Or email</span> <a class="email" href="mailto:hello@mattmicallef.com">hello@mattmicallef.com</a></p>
         </div>
         <form class="quick-form" action="/contact" method="get">
-          <fieldset class="field choices">
-            <legend>What do you need?</legend>
-            <div class="chip-row">
-              <label class="chip"><input type="checkbox" name="service" value="Event"><span>Event</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Graduation"><span>Graduation</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Headshots"><span>Headshots</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Large group"><span>Large group</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
-            </div>
-          </fieldset>
           <div class="field-row">
             <div class="field">
               <label for="q-name">Your name</label>
@@ -248,10 +237,24 @@
               <p class="field-error" id="q-school-error" hidden></p>
             </div>
           </div>
-          <div class="field">
-            <label for="q-phone">Phone <span class="opt">for a call</span></label>
-            <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
-            <p class="field-error" id="q-phone-error" hidden></p>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-phone">Phone <span class="opt">for a call</span></label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+              <p class="field-error" id="q-phone-error" hidden></p>
+            </div>
+            <div class="field field-select">
+              <label for="q-service">What’s it for?</label>
+              <select id="q-service" name="service">
+                <option value="">Choose one</option>
+                <option>Event</option>
+                <option>Sport &amp; athletics</option>
+                <option>Graduation</option>
+                <option>Headshots</option>
+                <option>Large group</option>
+                <option>Something else</option>
+              </select>
+            </div>
           </div>
 
           <!-- Spam traps and the human check, used by "Request a call" -->
@@ -295,6 +298,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=109"></script>
+  <script src="script.js?v=110"></script>
 </body>
 </html>

@@ -814,7 +814,7 @@ if (quickForm) {
     // "Complete the full form": carry the answers over
     if (!e.submitter || e.submitter.value !== 'call') {
       const q = new URLSearchParams();
-      quickForm.querySelectorAll('input[name="service"]:checked').forEach(b => q.append('service', b.value));
+      if (v('service')) q.set('service', v('service'));
       ['name', 'school', 'phone'].forEach(n => { if (v(n)) q.set(n, v(n)); });
       location.href = '/contact' + (q.toString() ? '?' + q : '');
       return;

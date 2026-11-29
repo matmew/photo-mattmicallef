@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=228">
+  <link rel="stylesheet" href="/styles.css?v=229">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -70,17 +70,6 @@
           Cloudflare as TURNSTILE_SECRET. The widget only runs on the hostnames listed in the Turnstile dashboard.
         -->
         <form class="contact-form enquiry-form" action="/api/contact" method="post" novalidate>
-          <fieldset class="field choices">
-            <legend>What do you need?</legend>
-            <div class="chip-row">
-              <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Graduation"><span>Graduation</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Something else"><span>Something else</span></label>
-            </div>
-          </fieldset>
 
           <div class="field-row">
             <div class="field">
@@ -105,6 +94,17 @@
               <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
             </div>
           </div>
+          <fieldset class="field choices">
+            <legend>What do you need?</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Graduation"><span>Graduation</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
           <!-- When: a single day or a range (script.js shows the To date for a range), then how long -->
           <fieldset class="field choices when">
             <legend>When <span class="opt">optional</span></legend>
@@ -176,6 +176,6 @@
     </div>
   </div>
 
-  <script src="/script.js?v=109"></script>
+  <script src="/script.js?v=110"></script>
 </body>
 </html>
