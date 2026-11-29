@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=227">
+  <link rel="stylesheet" href="styles.css?v=228">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -44,7 +44,7 @@
     <!-- Placeholder logo: plain wordmark until the business has its own logo -->
     <a href="#top" class="logo logo-text" aria-label="Matt Micallef, back to top">Matt Micallef<i class="logo-dot" aria-hidden="true"></i></a>
     <div class="header-actions">
-      <a href="#enquire" class="btn btn-sm header-cta">Contact us</a>
+      <a href="/contact" class="btn btn-sm header-cta">Contact us</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
     <nav id="site-nav" class="site-nav">
@@ -52,7 +52,7 @@
       <a href="#athletics">Sport</a>
       <a href="#graduation">Graduation</a>
       <a href="#headshots">Headshots</a>
-      <a href="#enquire">Enquire</a>
+      <a href="/contact">Contact</a>
     </nav>
   </header>
 
@@ -66,7 +66,7 @@
         <div class="hero-foot">
           <p class="hero-sub">Events, headshots and large group photos, shot by a photographer who knows a school’s cadence and priorities, and delivered fast.</p>
           <div class="cta-row">
-            <a href="#enquire" class="btn">Book a shoot <span aria-hidden="true">→</span></a>
+            <a href="/contact" class="btn">Book a shoot <span aria-hidden="true">→</span></a>
             <button type="button" class="btn btn-ghost call-btn" data-call>Call now</button>
           </div>
         </div>
@@ -138,7 +138,7 @@
         </div>
       </div>
           <div class="zone-visual section-cta">
-        <a href="#enquire" class="btn" data-service="Sport &amp; athletics">Book your carnival <span aria-hidden="true">→</span></a>
+        <a href="/contact?service=Sport%20%26%20athletics" class="btn">Book your carnival <span aria-hidden="true">→</span></a>
         <button type="button" class="btn btn-ghost" data-call>Call now</button>
       </div>
     </section>
@@ -149,7 +149,7 @@
       <div class="zone-visual photo-band-inner">
         <h2>It’s not just a photo. <em>It’s how the day felt.</em></h2>
         <div class="cta-row">
-          <a href="#enquire" class="btn">Check availability <span aria-hidden="true">→</span></a>
+          <a href="/contact" class="btn">Check availability <span aria-hidden="true">→</span></a>
           <button type="button" class="btn btn-ghost btn-ghost-light" data-call>Call now</button>
         </div>
       </div>
@@ -194,7 +194,7 @@
         </div>
       </div>
       <div class="zone-visual section-cta">
-        <a href="#enquire" class="btn" data-service="Graduation">Book your graduation <span aria-hidden="true">→</span></a>
+        <a href="/contact?service=Graduation" class="btn">Book your graduation <span aria-hidden="true">→</span></a>
         <button type="button" class="btn btn-ghost" data-call>Call now</button>
       </div>
     </section>
@@ -214,102 +214,59 @@
       </div>
     </section>
 
-    <!-- ================= ENQUIRE (dark band) ================= -->
-    <section id="enquire" class="enquire">
+    <!-- ================= ENQUIRE (short): starts an enquiry, then /contact has the full form, prefilled (script.js) ================= -->
+    <section id="enquire" class="enquire quick">
       <div class="zone-visual enquire-grid">
         <div class="enquire-intro">
-          <p class="eyebrow">Book a shoot</p>
           <h2>Let’s plan your <em>next shoot.</em></h2>
           <p class="enquire-sub">Share what’s coming up and get availability and a quote, fast.</p>
           <p class="enquire-note">Working with Children Check · Greater Melbourne</p>
           <div class="cta-row enquire-call"><button type="button" class="btn btn-ghost call-btn" data-call>Call now</button></div>
           <p class="email-alt"><span>Or email</span> <a class="email" href="mailto:hello@mattmicallef.com">hello@mattmicallef.com</a></p>
         </div>
-
-        <!--
-          Enquiry form: sends to /api/contact (functions/api/contact.js), which emails you via Resend.
-          TURNSTILE: data-sitekey below is the public site key (safe to publish). Its secret pair lives in
-          Cloudflare as TURNSTILE_SECRET. The widget only runs on the hostnames listed in the Turnstile dashboard.
-        -->
-        <form class="contact-form enquiry-form" action="/api/contact" method="post" novalidate>
+        <form class="quick-form" action="/contact" method="get">
           <fieldset class="field choices">
             <legend>What do you need?</legend>
             <div class="chip-row">
-              <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Graduation"><span>Graduation</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Something else"><span>Something else</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Event"><span>Event</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Graduation"><span>Graduation</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Headshots"><span>Headshots</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Large group"><span>Large group</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
             </div>
           </fieldset>
-
           <div class="field-row">
             <div class="field">
-              <label for="cf-name">Your name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
-              <p class="field-error" id="cf-name-error" hidden></p>
+              <label for="q-name">Your name</label>
+              <input id="q-name" name="name" type="text" autocomplete="name" maxlength="100">
+              <p class="field-error" id="q-name-error" hidden></p>
             </div>
             <div class="field">
-              <label for="cf-school">School</label>
-              <input id="cf-school" name="school" type="text" autocomplete="organization" maxlength="150" required>
-              <p class="field-error" id="cf-school-error" hidden></p>
+              <label for="q-school">School</label>
+              <input id="q-school" name="school" type="text" autocomplete="organization" maxlength="150">
+              <p class="field-error" id="q-school-error" hidden></p>
             </div>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
-              <p class="field-error" id="cf-email-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="cf-phone">Phone <span class="opt">optional</span></label>
-              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
-            </div>
-          </div>
-          <!-- When: a single day or a range (script.js shows the To date for a range), then how long -->
-          <fieldset class="field choices when">
-            <legend>When <span class="opt">optional</span></legend>
-            <div class="chip-row">
-              <label class="chip"><input type="radio" name="when" value="Single day" checked><span>Single day</span></label>
-              <label class="chip"><input type="radio" name="when" value="Date range"><span>Date range</span></label>
-            </div>
-            <div class="date-row">
-              <div class="field field-date">
-                <label for="cf-date" class="date-from-label">Date</label>
-                <input id="cf-date" name="date" type="date">
-              </div>
-              <div class="field field-date date-to" hidden>
-                <label for="cf-date-to">To</label>
-                <input id="cf-date-to" name="date_to" type="date">
-              </div>
-            </div>
-          </fieldset>
-          <fieldset class="field choices">
-            <legend>How long <span class="opt">optional</span></legend>
-            <div class="chip-row">
-              <label class="chip"><input type="radio" name="duration" value="Half day"><span>Half day</span></label>
-              <label class="chip"><input type="radio" name="duration" value="Full day"><span>Full day</span></label>
-              <label class="chip"><input type="radio" name="duration" value="Other"><span>Other</span></label>
-            </div>
-          </fieldset>
           <div class="field">
-            <label for="cf-message">The details</label>
-            <textarea id="cf-message" name="message" rows="4" maxlength="5000" placeholder="What’s on, roughly how many people, and any other dates or times." required></textarea>
-            <p class="field-error" id="cf-message-error" hidden></p>
+            <label for="q-phone">Phone <span class="opt">for a call</span></label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            <p class="field-error" id="q-phone-error" hidden></p>
           </div>
 
-          <!-- Spam traps: hidden from people, filled in by bots -->
+          <!-- Spam traps and the human check, used by "Request a call" -->
           <div class="hp" aria-hidden="true">
-            <label for="cf-company">Company</label>
-            <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off">
+            <label for="q-company">Company</label>
+            <input id="q-company" name="company" type="text" tabindex="-1" autocomplete="off">
           </div>
           <input type="hidden" name="t" value="">
-
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1_8ZHUkkzr5vr3" data-appearance="interaction-only" data-theme="light"></div>
 
+          <!-- Two ways on: "Request a call" emails Matt now (/api/contact, kind=call);
+               "Continue" opens /contact with these answers filled in (script.js) -->
           <div class="form-actions">
-            <button type="submit" class="send">Send enquiry <span aria-hidden="true">→</span></button>
+            <button type="submit" class="send" name="kind" value="call" formaction="/api/contact" formmethod="post">Request a call</button>
+            <button type="submit" class="btn btn-ghost quick-continue">Complete the full form <span aria-hidden="true">→</span></button>
             <p class="form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -338,6 +295,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=107"></script>
+  <script src="script.js?v=109"></script>
 </body>
 </html>

@@ -1857,3 +1857,15 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .enquire .send:hover:not(:disabled) { background: var(--ink); color: #fff; }
 }
 .enquire .field-date input::-webkit-calendar-picker-indicator { opacity: .6; }
+
+/* Contact page: the form is the page */
+.enquire-page { border-top: 0; padding-top: 3rem !important; }
+.enquire-title { font-family: var(--heading); font-weight: 500; font-size: 2.4rem; letter-spacing: -0.035em; line-height: 1.02; margin-top: .9rem; }
+@media (min-width: 600px) { .enquire-title { font-size: 3rem; } }
+@media (min-width: 900px) { .enquire-title { font-size: 4.25rem; } .enquire-page { padding-top: 5rem !important; } }
+@media (min-width: 1200px) { .enquire-title { font-size: 5rem; } }
+.site-nav a[aria-current="page"] { color: var(--ink); }
+
+/* Home: the short form */
+.quick-form { display: grid; gap: 2rem; align-content: start; }
+.quick-note { margin: 0; font-size: .95rem; color: var(--muted); }

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact · Matt Micallef School Photography</title>
+  <meta name="description" content="Event, headshot and large group photography for schools across Greater Melbourne. Working with Children Check, available at short notice, photos delivered fast.">
+  <meta name="theme-color" content="#f3f1ec">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Link previews (LinkedIn, Messages, Slack, email). Image URLs must be absolute and publicly reachable. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Matt Micallef Photography">
+  <meta property="og:title" content="Matt Micallef · School Photography, Melbourne">
+  <meta property="og:description" content="Event, headshot and large group photography for schools across Greater Melbourne.">
+  <meta property="og:url" content="https://photo.mattmicallef.com/contact">
+  <meta property="og:image" content="https://photo.mattmicallef.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Students in yellow house shirts pulling hard in a tug of war">
+  <meta property="og:locale" content="en_AU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=228">
+  <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
+       Never waits more than 1.5 s, even if the fonts or script.js fail. -->
+  <script>
+    document.documentElement.classList.add('fonts-loading');
+    setTimeout(function () { document.documentElement.classList.remove('fonts-loading'); }, 1500);
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- Placeholder logo: plain wordmark until the business has its own logo -->
+    <a href="/" class="logo logo-text" aria-label="Matt Micallef, home">Matt Micallef<i class="logo-dot" aria-hidden="true"></i></a>
+    <div class="header-actions">
+      <a href="/#events" class="btn btn-sm header-cta">See the work</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+    <nav id="site-nav" class="site-nav">
+      <a href="/#events">Events</a>
+      <a href="/#athletics">Sport</a>
+      <a href="/#graduation">Graduation</a>
+      <a href="/#headshots">Headshots</a>
+      <a href="/contact" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= ENQUIRE (dark band) ================= -->
+    <section id="enquire" class="enquire enquire-page">
+      <div class="zone-visual enquire-grid">
+        <div class="enquire-intro">
+          <p class="eyebrow">Book a shoot</p>
+          <h1 class="enquire-title">Let’s plan your <em>next shoot.</em></h1>
+          <p class="enquire-sub">Share what’s coming up and get availability and a quote, fast.</p>
+          <p class="enquire-note">Working with Children Check · Greater Melbourne</p>
+          <div class="cta-row enquire-call"><button type="button" class="btn btn-ghost call-btn" data-call>Call now</button></div>
+          <p class="email-alt"><span>Or email</span> <a class="email" href="mailto:hello@mattmicallef.com">hello@mattmicallef.com</a></p>
+        </div>
+
+        <!--
+          Enquiry form: sends to /api/contact (functions/api/contact.js), which emails you via Resend.
+          TURNSTILE: data-sitekey below is the public site key (safe to publish). Its secret pair lives in
+          Cloudflare as TURNSTILE_SECRET. The widget only runs on the hostnames listed in the Turnstile dashboard.
+        -->
+        <form class="contact-form enquiry-form" action="/api/contact" method="post" novalidate>
+          <fieldset class="field choices">
+            <legend>What do you need?</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Sport &amp; athletics"><span>Sport &amp; athletics</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Graduation"><span>Graduation</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              <p class="field-error" id="cf-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cf-school">School</label>
+              <input id="cf-school" name="school" type="text" autocomplete="organization" maxlength="150" required>
+              <p class="field-error" id="cf-school-error" hidden></p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+              <p class="field-error" id="cf-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cf-phone">Phone <span class="opt">optional</span></label>
+              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            </div>
+          </div>
+          <!-- When: a single day or a range (script.js shows the To date for a range), then how long -->
+          <fieldset class="field choices when">
+            <legend>When <span class="opt">optional</span></legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="when" value="Single day" checked><span>Single day</span></label>
+              <label class="chip"><input type="radio" name="when" value="Date range"><span>Date range</span></label>
+            </div>
+            <div class="date-row">
+              <div class="field field-date">
+                <label for="cf-date" class="date-from-label">Date</label>
+                <input id="cf-date" name="date" type="date">
+              </div>
+              <div class="field field-date date-to" hidden>
+                <label for="cf-date-to">To</label>
+                <input id="cf-date-to" name="date_to" type="date">
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="field choices">
+            <legend>How long <span class="opt">optional</span></legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="duration" value="Half day"><span>Half day</span></label>
+              <label class="chip"><input type="radio" name="duration" value="Full day"><span>Full day</span></label>
+              <label class="chip"><input type="radio" name="duration" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="cf-message">The details</label>
+            <textarea id="cf-message" name="message" rows="4" maxlength="5000" placeholder="What’s on, roughly how many people, and any other dates or times." required></textarea>
+            <p class="field-error" id="cf-message-error" hidden></p>
+          </div>
+
+          <!-- Spam traps: hidden from people, filled in by bots -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-company">Company</label>
+            <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="t" value="">
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1_8ZHUkkzr5vr3" data-appearance="interaction-only" data-theme="light"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="send">Send enquiry <span aria-hidden="true">→</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer band-dark">
+    <div class="zone-visual footer-row">
+      <span>© <span id="year"></span> Matt Micallef · School photography, Greater Melbourne</span>
+      <a href="/">Back to the work ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lb-top">
+      <span class="lb-count"></span>
+      <button class="lb-close" aria-label="Close">Close</button>
+    </div>
+    <div class="lb-stage"></div>
+    <div class="lb-bottom">
+      <button class="lb-prev" aria-label="Previous">←</button>
+      <p class="lb-caption"></p>
+      <button class="lb-next" aria-label="Next">→</button>
+    </div>
+  </div>
+
+  <script src="/script.js?v=109"></script>
+</body>
+</html>

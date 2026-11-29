@@ -11,8 +11,11 @@ into the website for Matt's own **school event photography business**.
 - The site is now one page, photos only (no video): Events → Sport & athletics → Graduation → Professional headshots →
   enquiry form (Groups section removed for now, 29 Nov). "Book a shoot" is the one action everywhere. Audience: school events and marketing managers;
   what they care about: do the photos look good and professional, and how do I contact him.
-- Enquiry form fields: services (chips), school, name, email, phone (optional), message. Emails via Resend
-  (`RESEND_API_KEY` set on the Pages project, 29 Nov 2026) to hello@mattmicallef.com. Turnstile already includes the new hostnames.
+- Contact: the full form lives on its own page, /contact (contact.html): services, name, school, email, phone,
+  when (single day or date range, calendar pickers), how long (half/full day/other), details. The home page ends with
+  a short form (services, name, school, phone) with two buttons: "Request a call" emails Matt a call request straight
+  away (kind=call; phone required, no email needed), and "Complete the full form" opens /contact prefilled. Section
+  buttons link to /contact?service=… so that service is ticked. Emails go via Resend to hello@mattmicallef.com.
 - "Call us" buttons fetch the number from /api/phone on press (env var `PHONE_NUMBER` on the Pages project; never in the repo, which is public).
 - Look: orange accent `#e8590c` (ink text on orange), placeholder text logo until there's a business logo.
 - Still to decide: hero photo choice, curating the events grid, a separate business phone line.

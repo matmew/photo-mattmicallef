@@ -763,3 +763,93 @@ if (dateInput && dateTo) {
   dateInput.addEventListener('change', () => { dateTo.min = dateInput.value || today; if (dateTo.value && dateTo.value < dateInput.value) dateTo.value = ''; });
   sync();
 }
+
+// ---------- Contact page: prefill from the home page's short form or a "Book your…" link ----------
+// /contact?service=Graduation&name=…&school=… ticks those services and fills the fields, then tidies the address bar.
+const fullForm = document.querySelector('.enquiry-form');
+if (fullForm && location.search) {
+  const q = new URLSearchParams(location.search);
+  q.getAll('service').forEach(v => {
+    const box = [...fullForm.querySelectorAll('input[name="services"]')].find(b => b.value === v);
+    if (box) box.checked = true;
+  });
+  ['name', 'school', 'phone'].forEach(n => { const v = q.get(n); if (v) fullForm.querySelector(`[name="${n}"]`).value = v.slice(0, 150); });
+  const sent = q.get('sent');   // set by the no-JavaScript fallback after sending
+  if (sent === '1') fullForm.querySelector('.form-status').textContent = 'Thanks, your enquiry is on its way.';
+  history.replaceState(null, '', location.pathname);
+  // Start where there's something left to fill in
+  const firstEmpty = [...fullForm.querySelectorAll('#cf-name, #cf-school, #cf-email')].find(el => !el.value);
+  if (q.has('name') || q.has('school') || q.has('service')) (firstEmpty || fullForm.querySelector('#cf-email')).focus({ preventScroll: true });
+}
+
+// ---------- Home page short form: "Request a call" emails Matt now; "Complete the full form" opens /contact prefilled ----------
+const quickForm = document.querySelector('.quick-form');
+if (quickForm) {
+  const statusEl = quickForm.querySelector('.form-status');
+  const callBtn = quickForm.querySelector('button[value="call"]');
+  const callLabel = callBtn.innerHTML;
+  quickForm.querySelector('[name="t"]').value = Date.now();
+  const ts = quickForm.querySelector('.cf-turnstile');
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  if (ts && !isLocal) {
+    const sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; sc.async = true; sc.defer = true;
+    document.head.appendChild(sc);
+  } else if (ts) ts.remove();
+
+  const setError = (name, msg) => {
+    const input = quickForm.querySelector(`[name="${name}"]`);
+    const field = input.closest('.field'); const err = field.querySelector('.field-error');
+    field.classList.toggle('has-error', !!msg);
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) input.setAttribute('aria-describedby', err.id); else input.removeAttribute('aria-describedby');
+    err.textContent = msg || ''; err.hidden = !msg;
+  };
+  quickForm.querySelectorAll('.field:not(.choices) input').forEach(el =>
+    el.addEventListener('input', () => { if (el.closest('.field.has-error')) setError(el.name, ''); }));
+
+  quickForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = n => quickForm.querySelector(`[name="${n}"]`).value.trim();
+    // "Complete the full form": carry the answers over
+    if (!e.submitter || e.submitter.value !== 'call') {
+      const q = new URLSearchParams();
+      quickForm.querySelectorAll('input[name="service"]:checked').forEach(b => q.append('service', b.value));
+      ['name', 'school', 'phone'].forEach(n => { if (v(n)) q.set(n, v(n)); });
+      location.href = '/contact' + (q.toString() ? '?' + q : '');
+      return;
+    }
+    // "Request a call": needs a name, a school and a number
+    statusEl.textContent = '';
+    const errors = {};
+    if (!v('name')) errors.name = 'Please add your name.';
+    if (!v('school')) errors.school = 'Please add your school.';
+    if (v('phone').replace(/\D/g, '').length < 8) errors.phone = 'Please add a phone number to call.';
+    ['name', 'school', 'phone'].forEach(n => setError(n, errors[n]));
+    const first = ['name', 'school', 'phone'].find(n => errors[n]);
+    if (first) { quickForm.querySelector(`[name="${first}"]`).focus(); return; }
+
+    callBtn.disabled = true; callBtn.textContent = 'Sending…';
+    try {
+      const body = new FormData(quickForm);
+      body.set('kind', 'call');
+      const res = await fetch('/api/contact', { method: 'POST', body, headers: { Accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        const done = document.createElement('div');
+        done.className = 'form-done'; done.tabIndex = -1;
+        done.innerHTML = '<h3></h3><p></p>';
+        done.querySelector('h3').textContent = `Thanks, ${v('name').split(' ')[0]}.`;
+        done.querySelector('p').textContent = `Expect a call on ${v('phone')} soon.`;
+        quickForm.replaceWith(done); done.focus();
+        return;
+      }
+      if (data.fields) Object.entries(data.fields).forEach(([n, m]) => { if (quickForm.querySelector(`[name="${n}"]`)) setError(n, m); });
+      statusEl.textContent = data.error || 'Something went wrong sending that. Please try again.';
+    } catch {
+      statusEl.textContent = 'Couldn’t connect. Check your connection and try again, or email hello@mattmicallef.com.';
+    }
+    if (window.turnstile) try { window.turnstile.reset(); } catch {}
+    callBtn.disabled = false; callBtn.innerHTML = callLabel;
+  });
+}

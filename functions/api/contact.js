@@ -40,7 +40,7 @@ async function handle({ request, env }) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const reply = (status, body) => wantsJson
     ? json(status, body)
-    : Response.redirect(new URL(body.ok ? '/?sent=1#enquire' : '/?sent=0#enquire', request.url).toString(), 303);
+    : Response.redirect(new URL(body.ok ? '/contact?sent=1' : '/contact?sent=0', request.url).toString(), 303);
 
   let form;
   try {
@@ -59,7 +59,8 @@ async function handle({ request, env }) {
   const dateTo = form.get('when') === 'Date range' ? formatDate(clean(form.get('date_to'), LIMITS.date)) : '';
   const date = dateFrom && dateTo ? `${dateFrom} to ${dateTo}` : dateFrom;
   const duration = ['Half day', 'Full day', 'Other'].includes(String(form.get('duration'))) ? String(form.get('duration')) : '';
-  const services = form.getAll('services').map(v => String(v)).filter(v => SERVICES.includes(v));
+  const services = [...form.getAll('services'), ...form.getAll('service')].map(v => String(v)).filter(v => SERVICES.includes(v));
+  const callRequest = form.get('kind') === 'call';   // the home page's short form: name, school, phone, please call
   const honeypot = String(form.get('company') || '');
   const startedAt = Number(form.get('t') || 0);
 
@@ -70,8 +71,13 @@ async function handle({ request, env }) {
   const errors = {};
   if (!school) errors.school = 'Please add your school.';
   if (!name) errors.name = 'Please add your name.';
-  if (!EMAIL_RE.test(email)) errors.email = 'Please check your email address.';
-  if (message.length < 10) errors.message = 'Please write a little more.';
+  if (callRequest) {
+    if (phone.replace(/\D/g, '').length < 8) errors.phone = 'Please add a phone number to call.';
+    if (email && !EMAIL_RE.test(email)) errors.email = 'Please check your email address.';
+  } else {
+    if (!EMAIL_RE.test(email)) errors.email = 'Please check your email address.';
+    if (message.length < 10) errors.message = 'Please write a little more.';
+  }
   if (Object.keys(errors).length) return reply(422, { ok: false, error: 'Please check the highlighted fields.', fields: errors });
 
   if (env.TURNSTILE_SECRET) {
@@ -86,12 +92,12 @@ async function handle({ request, env }) {
   const to = env.CONTACT_TO || 'hello@mattmicallef.com';
   const from = env.CONTACT_FROM || 'Matt Micallef Photography <website@mattmicallef.com>';
   const host = new URL(request.url).host;
-  const { subject, text, html } = buildEmail({ name, email, message, school, role, phone, date, duration, services, host, when: melbourneTime() });
+  const { subject, text, html } = buildEmail({ callRequest, name, email, message, school, role, phone, date, duration, services, host, when: melbourneTime() });
 
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], reply_to: email, subject, text, html }),
+    body: JSON.stringify({ from, to: [to], ...(EMAIL_RE.test(email) ? { reply_to: email } : {}), subject, text, html }),
   });
 
   if (!sent.ok) {
@@ -117,9 +123,12 @@ export function onRequest() {
 // ---------- The email you receive ----------
 // Email apps ignore most modern CSS, so this is table-based with inline styles and system fonts.
 // Colours match the site: paper #f3f1ec, ink #121211, blue #e8590c.
-function buildEmail({ name, email, message, school, role, phone, date, duration, services, host, when }) {
+function buildEmail({ callRequest, name, email, message, school, role, phone, date, duration, services, host, when }) {
   const firstName = name.split(' ')[0];
-  const subject = `New enquiry: ${school}${services.length ? ' · ' + services.join(', ') : ''}`;
+  const subject = callRequest
+    ? `Call request: ${name}, ${school} · ${phone}`
+    : `New enquiry: ${school}${services.length ? ' · ' + services.join(', ') : ''}`;
+  const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
   const details = [
     ['School', school],
     ['Role', role],
@@ -135,15 +144,14 @@ function buildEmail({ name, email, message, school, role, phone, date, duration,
   const messageHtml = esc(message).replace(/\n/g, '<br>');
 
   const text = [
-    `New enquiry from the website`,
+    callRequest ? `CALL REQUEST: ${firstName} would like a call on ${phone}` : `New enquiry from the website`,
     ``,
     `Name:   ${name}`,
-    `Email:  ${email}`,
+    ...(email ? [`Email:  ${email}`] : []),
     ...details.map(([k, v]) => `${(k + ':').padEnd(7)} ${v}`),
     ``,
-    message,
-    ``,
-    `Reply to this email to answer ${firstName} directly.`,
+    ...(message ? [message, ``] : []),
+    callRequest ? `They asked for a call rather than email. Call ${phone}.` : `Reply to this email to answer ${firstName} directly.`,
     `Sent from ${host}, ${when}`,
   ].join('\n');
 
@@ -160,20 +168,21 @@ function buildEmail({ name, email, message, school, role, phone, date, duration,
       Matt Micallef<span style="color:#e8590c;">&#9679;</span>
     </td></tr>
     <tr><td style="background:#ffffff;border-radius:14px;padding:32px 32px 28px;">
-      <p style="margin:0 0 6px;${label}">New enquiry</p>
+      ${callRequest ? `<p style="margin:0 0 18px;padding:10px 14px;border-radius:10px;background:#fdebdf;font-family:${font};font-size:15px;font-weight:600;color:#121211;">&#9742; ${esc(firstName)} would like a call</p>` : ''}
+      <p style="margin:0 0 6px;${label}">${callRequest ? 'Call request' : 'New enquiry'}</p>
       <p style="margin:0 0 4px;font-family:${font};font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-0.5px;color:#121211;">${esc(name)}</p>
-      <p style="margin:0 0 24px;font-family:${font};font-size:15px;"><a href="mailto:${esc(email)}" style="color:#e8590c;text-decoration:none;">${esc(email)}</a></p>
+      ${email ? `<p style="margin:0 0 24px;font-family:${font};font-size:15px;"><a href="mailto:${esc(email)}" style="color:#e8590c;text-decoration:none;">${esc(email)}</a></p>` : '<p style="margin:0 0 20px;"></p>'}
       <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">${details.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;vertical-align:top;${label}">${esc(k)}</td><td style="padding:4px 0;font-family:${font};font-size:15px;color:#121211;">${esc(v)}</td></tr>`).join('')}</table>
-      <p style="margin:0 0 10px;${label}">Message</p>
-      <p style="margin:0 0 28px;padding:0 0 0 16px;border-left:3px solid #e8590c;font-family:${font};font-size:16px;line-height:1.6;color:#3a3835;">${messageHtml}</p>
+      ${message ? `<p style="margin:0 0 10px;${label}">Message</p>
+      <p style="margin:0 0 28px;padding:0 0 0 16px;border-left:3px solid #e8590c;font-family:${font};font-size:16px;line-height:1.6;color:#3a3835;">${messageHtml}</p>` : ''}
       <table role="presentation" cellpadding="0" cellspacing="0"><tr>
         <td style="background:#e8590c;border-radius:999px;">
-          <a href="${replyHref}" style="display:inline-block;padding:13px 26px;font-family:${font};font-size:15px;font-weight:600;color:#f3f1ec;text-decoration:none;">Reply to ${esc(firstName)} &#8594;</a>
+          <a href="${callRequest ? telHref : replyHref}" style="display:inline-block;padding:13px 26px;font-family:${font};font-size:15px;font-weight:600;color:#f3f1ec;text-decoration:none;">${callRequest ? `Call ${esc(firstName)} &#8594;` : `Reply to ${esc(firstName)} &#8594;`}</a>
         </td>
       </tr></table>
     </td></tr>
     <tr><td style="padding:18px 4px 0;font-family:${font};font-size:12px;line-height:1.5;color:#8a867f;">
-      Sent from the contact form on ${esc(host)}, ${esc(when)}.<br>Hitting reply in your email app also goes straight to ${esc(firstName)}.
+      Sent from the ${callRequest ? 'call request form' : 'contact form'} on ${esc(host)}, ${esc(when)}.${email ? `<br>Hitting reply in your email app also goes straight to ${esc(firstName)}.` : ''}
     </td></tr>
   </table>
 </td></tr></table>
