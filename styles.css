@@ -1941,3 +1941,4 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .about-photo { max-width: none; }
   .about-lede { font-size: 1.3rem; }
 }
+@media (min-width: 900px) { .about-grid.no-photo { grid-template-columns: 1fr; } }
