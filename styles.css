@@ -2022,3 +2022,12 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 @media (min-width: 900px) { .statement-strip { padding-block: 7rem 1rem !important; } }
 .statement-list { margin: 2.5rem 0 0; }
 @media (min-width: 900px) { .statement-list { grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; } }
+
+/* Desktop: text blocks run close to the full width of the page */
+@media (min-width: 900px) {
+  .zone-text .zone-body, .zone-text .zone-body.wide { grid-column: 1 / -1; max-width: none; }
+  .section-intro, .statement-text, .about-lede, .enquire-sub { max-width: 92%; }
+}
+@media (min-width: 900px) {
+  .section-intro, .statement-text, .about-lede, .enquire-sub { max-width: 85vw; text-align: left; }   /* left aligned, 85% of the screen width */
+}
