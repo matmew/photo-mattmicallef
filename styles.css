@@ -2034,3 +2034,12 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 
 /* Headshots 1 and 6: zoom 5% so they match the others in the row */
 #headshots img[src*="headshot-01"], #headshots img[src*="headshot-08"] { transform: scale(1.07); transform-origin: 50% 40%; }
+
+/* For schools / students / parents: even line breaks, equal-height columns */
+.statement-list p { text-wrap: pretty; }
+@media (min-width: 900px) {
+  .statement-list { align-items: stretch; column-gap: clamp(2rem, 3vw, 3.5rem); }
+  .statement-list p { font-size: 1.02rem; line-height: 1.6; }
+}
+/* Columns sized to their text, so all three end on the same line */
+@media (min-width: 900px) { .statement-list { grid-template-columns: 1.16fr 1fr 1.25fr; } }
