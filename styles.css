@@ -2206,3 +2206,13 @@ h2 em, .statement-text em { color: var(--ink); }
   #academics .trio > *, #athletics .trio > * { direction: ltr; }
 }
 
+
+/* Subtle hover zoom on every photo (desktop), photos still not clickable */
+.photo, .frame, .hero-photo { overflow: hidden; }
+.photo img, .frame img { transition: transform .9s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .photo:hover img, .frame:hover img { transform: scale(1.04) !important; }
+  #athletics .photo:hover img[src*="athletics-tug-of-war"], #early-learning .photo:hover img[src*="athletics-tug-of-war"] { transform: scale(1.32) !important; }
+  #headshots .frame:hover img[src*="headshot-01"], #headshots .frame:hover img[src*="headshot-08"] { transform: scale(1.11) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .photo img, .frame img { transition: none; } }
