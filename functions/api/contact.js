@@ -16,7 +16,7 @@
 const FAIL = 200;
 
 const LIMITS = { name: 100, email: 200, message: 5000, school: 150, role: 100, phone: 40, date: 100 };
-const SERVICES = ['Event', 'Sports', 'Graduation', 'Headshots', 'Large group', 'Something else'];
+const SERVICES = ['Event', 'Athletics', 'Graduation', 'Headshots', 'Large group', 'Something else'];
 const MIN_FILL_MS = 3000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 

@@ -1634,10 +1634,10 @@ body { transition: opacity 1s ease; }
 }
 
 /* Sections follow one another closely: the photos carry the rhythm */
-#sports, #graduation { padding-top: 5rem; }
+#athletics, #graduation { padding-top: 5rem; }
 #portraits, #headshots { padding-top: 3rem; }
 @media (min-width: 900px) {
-  #sports, #graduation { padding-top: 7rem; }
+  #athletics, #graduation { padding-top: 7rem; }
   #portraits, #headshots { padding-top: 5rem; }
   .site-nav { gap: 1.75rem; }
   /* A tall photo beside a wide one, the same height: widths in proportion to their shapes (4:5 and 3:2) */
