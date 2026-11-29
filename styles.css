@@ -1705,3 +1705,16 @@ body { transition: opacity 1s ease; }
   .grad-portraits { margin-block: calc(var(--gap) * 4); }
   .section-cta { margin-top: 3.5rem; }
 }
+
+/* Graduation: the dinner photo (3:2) beside a 2×2 of portraits (4:5), the same height.
+   Right column R = (W - 0.625 gaps) / 2.875 makes 2 portrait rows + 1 gap equal the photo's height. */
+.grad-mix { display: grid; gap: var(--gap); }
+.grad-mix .grad-lead { flex: none; border-radius: var(--radius); }
+.grad-mix .grad-lead img { aspect-ratio: 3 / 2; height: auto; }
+.grad-mix-portraits { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.grad-mix-portraits .frame img { aspect-ratio: 4 / 5; }
+@media (min-width: 900px) {
+  .grad-mix { grid-template-columns: 1fr calc((100% - 0.625 * var(--gap)) / 2.875); }
+  .grad-mix-portraits { grid-template-columns: 1fr 1fr; }
+}
+.grad-mix + .story { margin-top: var(--gap); }
