@@ -2128,3 +2128,5 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .cover-media::before { display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to top right, rgba(243,241,236,.95) 0%, rgba(243,241,236,.55) 28%, rgba(243,241,236,0) 58%); }
 .cover-media::after { opacity: .22; }   /* a little more orange warmth to tie the photo to the headline and button */
+/* Bottom-left gradient warmed toward orange */
+.cover-media::before { background: linear-gradient(to top right, rgba(246,214,190,.95) 0%, rgba(246,214,190,.55) 28%, rgba(246,214,190,0) 58%); }
