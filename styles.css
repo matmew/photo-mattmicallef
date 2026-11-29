@@ -1768,3 +1768,13 @@ body { transition: opacity 1s ease; }
   .photo-band-inner { padding: 0 3rem 3rem; }
   .photo-band h2 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); margin-bottom: 1.25rem; }
 }
+
+/* Photo band: full width again, but capped at ~75% of the screen height.
+   This one photo is trimmed top and bottom to fit; faces sit in the kept area. */
+@media (min-width: 900px) {
+  .photo-band { width: auto; margin-inline: 0; border-radius: 0; }
+  .photo-band-media, .photo-band::after { border-radius: 0; }
+  .photo-band-media .photo-band-img { aspect-ratio: auto; height: min(75vh, 66.6vw); object-fit: cover; object-position: 50% 35%; }
+  .photo-band-inner { padding: 0 var(--pad) 4rem; max-width: var(--max); margin-inline: auto; }
+  .photo-band h2 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); margin-bottom: 1.5rem; }
+}
