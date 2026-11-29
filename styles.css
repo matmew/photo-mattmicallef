@@ -2205,3 +2205,6 @@ h2 em, .statement-text em { color: var(--ink); }
   #academics .trio, #athletics .trio { direction: rtl; }
   #academics .trio > *, #athletics .trio > * { direction: ltr; }
 }
+
+/* Graduation portraits: zoomed in on face and shoulders */
+#graduation .grad-mix-portraits .frame img { transform: scale(1.32); transform-origin: 50% 30%; }
