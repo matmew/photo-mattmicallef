@@ -2238,3 +2238,6 @@ h2 em, .statement-text em { color: var(--ink); }
 }
 .grad-mix.is-tall .grad-mix-portraits { grid-template-columns: repeat(4, 1fr) !important; }
 @media (min-width: 900px) { .grad-mix.is-tall .grad-mix-portraits { grid-template-columns: 1fr 1fr !important; } }
+/* Headshot 1 (06): 4% larger in frame */
+#headshots img[src*="headshot-06"] { transform: scale(1.04); transform-origin: 50% 40%; }
+@media (hover: hover) and (pointer: fine) { #headshots .frame:hover img[src*="headshot-06"] { transform: scale(1.08) !important; } }
