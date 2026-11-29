@@ -2042,4 +2042,4 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .statement-list p { font-size: 1.02rem; line-height: 1.6; }
 }
 /* Columns sized to their text, so all three end on the same line */
-@media (min-width: 900px) { .statement-list { grid-template-columns: 1.16fr 1fr 1.25fr; } }
+@media (min-width: 900px) { .statement-list { grid-template-columns: repeat(3, 1fr); } }
