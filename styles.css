@@ -2089,3 +2089,12 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 @media (max-width: 899px) { .cover-media img { object-position: 64% 20%; } }
 /* Cover, calmer: the photo is a faint texture under the orange */
 .cover-media img { opacity: .2; filter: grayscale(1) contrast(1) brightness(1.15); }
+
+/* Cover, lighter: paper base, soft black-and-white photo, a hint of orange warmth */
+.cover-media { background: var(--paper); }
+.cover-media img { mix-blend-mode: multiply; opacity: .34; filter: grayscale(1) contrast(1.05) brightness(1.08); }
+.cover-media::after { content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; opacity: .12; pointer-events: none; }
+.cover-media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(243,241,236,.85) 0%, rgba(243,241,236,.35) 45%, rgba(243,241,236,0) 75%); pointer-events: none; }
+.intro-cover .hero-title .hero-done { color: var(--accent); }
+.intro-cover .btn { background: var(--accent-soft); color: var(--ink); }
+@media (hover: hover) { .intro-cover .btn:hover { background: var(--ink); color: var(--paper); } }
