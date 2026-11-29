@@ -2171,3 +2171,9 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .statement-list li { border-top: 1px solid var(--line); padding-top: 1.1rem; }
 /* No separators */
 .statement-list li { border-top: 0; padding-top: 0; }
+
+/* Site-wide rule (29 Nov): headings all black, no separators, subheadings in orange.
+   The cover headline keeps its orange "done right." */
+h2 em, .statement-text em { color: var(--ink); }
+.covered-list li { border-top: 0; padding-top: 0; }
+.covered-list h3 { color: var(--accent); }
