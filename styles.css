@@ -1755,3 +1755,7 @@ body { transition: opacity 1s ease; }
 @media (min-width: 900px) {
   .photo-band::after { top: 0; height: auto; background: linear-gradient(18deg, rgba(18,18,17,.95) 0%, rgba(18,18,17,.8) 25%, rgba(18,18,17,.35) 50%, rgba(18,18,17,0) 72%); }
 }
+/* Gradient kept lower: clear by about halfway up */
+@media (min-width: 900px) {
+  .photo-band::after { background: linear-gradient(18deg, rgba(18,18,17,.95) 0%, rgba(18,18,17,.75) 16%, rgba(18,18,17,.3) 34%, rgba(18,18,17,0) 50%); }
+}
