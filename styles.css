@@ -1618,3 +1618,10 @@ body { transition: opacity 1s ease; }
   .people-row { gap: calc(var(--gap) * 2); }
   .people-label { margin: 1.1rem 0 5rem; }
 }
+
+/* People, smaller: the same tile width for headshots and portraits. 3 across on phones, 6 on desktop. */
+@media (min-width: 900px) {
+  .people-row { grid-template-columns: repeat(6, 1fr); }
+}
+#portraits { padding-top: 0; }   /* follows straight on from the headshots */
+@media (min-width: 900px) { #portraits { padding-top: 2rem; } }

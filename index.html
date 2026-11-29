@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=205">
+  <link rel="stylesheet" href="styles.css?v=206">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -36,7 +36,7 @@
 
   <!--
     One page for schools: photos first, one action everywhere ("Book a shoot" → the enquiry form at #enquire).
-    Order: hero photos → events (a few, given room) → photo band → headshots & portraits → enquiry form. (Groups section removed for now; photos stay in images/photo/.)
+    Order: hero photos → events (a few, given room) → photo band → headshots → graduation portraits → enquiry form. (Groups section removed for now; photos stay in images/photo/.)
     Layout zones (.zone-text / .zone-visual) and bands (.band-dark / .band-accent) work as before: see styles.css.
   -->
 
@@ -50,7 +50,8 @@
     <nav id="site-nav" class="site-nav">
       <a href="#events"><span class="nav-num">01</span>Events</a>
       <a href="#headshots"><span class="nav-num">02</span>Headshots</a>
-      <a href="#enquire"><span class="nav-num">03</span>Enquire</a>
+      <a href="#portraits"><span class="nav-num">03</span>Portraits</a>
+      <a href="#enquire"><span class="nav-num">04</span>Enquire</a>
     </nav>
   </header>
 
@@ -114,25 +115,35 @@
       </div>
     </section>
 
-    <!-- ================= 02 HEADSHOTS & PORTRAITS ================= -->
+    <!-- ================= 02 HEADSHOTS ================= -->
     <section id="headshots" class="work">
       <div class="zone-text section-head">
         <div class="zone-label"><p class="section-num">02</p></div>
         <div class="zone-body">
-          <h2>Headshots &amp; portraits</h2>
-          <p class="section-intro">Staff and leadership headshots, and student portraits class by class. A studio set up on site, lit the same way for every person.</p>
+          <h2>Professional headshots</h2>
+          <p class="section-intro">Staff and leadership headshots on a studio set at your school, lit the same way for every person.</p>
         </div>
       </div>
-
       <div class="zone-visual people">
         <div class="people-row is-square" data-gallery data-exif="f/5.6 | 1/200 | ISO 100" data-lighting="2 × Godox AD600 Pro II">
           <figure class="frame"><img src="images/photo/headshot-01.jpg" alt="Smiling bald man with a grey-flecked beard in a blue check suit, pink shirt and pocket square" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-04.jpg" alt="Woman in a mint hijab and pale check blazer with a gentle smile" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-02.jpg?v=2" alt="Smiling man with short dark hair in a navy suit, white shirt and dotted tie" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-03.jpg" alt="Smiling man with a short beard in a lilac shirt and black tie" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-05.jpg" alt="Man with a full dark beard in a grey suit, laughing" width="1200" height="1200" loading="lazy"></figure><figure class="frame"><img src="images/photo/headshot-08.jpg" alt="Man with a dark beard in a navy suit and check shirt, smiling" width="1200" height="1200" loading="lazy"></figure>
         </div>
-        <p class="people-label eyebrow">Professional headshots</p>
-        <div class="people-row" data-gallery data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II">
-          <figure class="frame"><img src="images/photo/portrait-02.jpg" alt="Graduate in cap with blue tassel and blue stole, steady and serious, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-01.jpg" alt="Graduate in grey hijab and maroon stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-04.jpg" alt="Graduate in cap and maroon stole with a calm, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ================= 03 GRADUATION PORTRAITS ================= -->
+    <section id="portraits" class="work">
+      <div class="zone-text section-head">
+        <div class="zone-label"><p class="section-num">03</p></div>
+        <div class="zone-body">
+          <h2>Graduation portraits</h2>
+          <p class="section-intro">Year 12 graduates photographed one by one in cap and gown, consistent from the first student to the last.</p>
         </div>
-        <p class="people-label eyebrow">Graduation portraits</p>
+      </div>
+      <div class="zone-visual people">
+        <div class="people-row" data-gallery data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II">
+          <figure class="frame"><img src="images/photo/portrait-02.jpg" alt="Graduate in cap with blue tassel and blue stole, steady and serious, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-01.jpg" alt="Graduate in grey hijab and maroon stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-04.jpg" alt="Graduate in cap and maroon stole with a calm, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-06.jpg" alt="Graduate with curly hair, cap and maroon stole, smiling slightly" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-03.jpg" alt="Graduate in grey hijab and maroon stole smiling warmly" width="1600" height="2000" loading="lazy"></figure><figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100"><img src="images/photo/portrait-12.jpg" alt="Graduate in cap and maroon stole with a steady, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure>
+        </div>
       </div>
     </section>
 
