@@ -1718,3 +1718,28 @@ body { transition: opacity 1s ease; }
   .grad-mix-portraits { grid-template-columns: 1fr 1fr; }
 }
 .grad-mix + .story { margin-top: var(--gap); }
+
+/* Photo band: black and white, with the site orange cast over it */
+.photo-band-media { position: relative; isolation: isolate; }
+.photo-band-media .photo-band-img { filter: grayscale(1) contrast(1.08); }
+.photo-band-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--accent);
+  mix-blend-mode: multiply;
+  opacity: .78;
+}
+@media (min-width: 900px) {
+  .photo-band-img { position: static; }
+  .photo-band::after { z-index: 1; }
+  .photo-band-inner { z-index: 2; }
+  .photo-band h2 em { color: var(--accent-soft); }   /* orange text on an orange photo: the lighter apricot reads */
+}
+.photo-band-media .photo-band-img { filter: grayscale(1) contrast(1.65) brightness(1.08); }   /* high-contrast black and white under the orange */
+.photo-band-media::after { opacity: 1; }   /* full multiply: whites become the orange, blacks stay black */
+/* More depth: the lighter apricot multiplies over a punchy but not crushed black and white,
+   so highlights stay bright, midtones keep their range, shadows go deep */
+.photo-band-media .photo-band-img { filter: grayscale(1) contrast(1.4) brightness(1.12); }
+.photo-band-media::after { background: var(--accent-soft); opacity: 1; }
+/* Toned down: contrast and the apricot cast both eased */
+.photo-band-media .photo-band-img { filter: grayscale(1) contrast(1.2) brightness(1.06); }
+.photo-band-media::after { opacity: .85; }
