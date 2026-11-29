@@ -296,7 +296,9 @@ function close() {
 }
 const step = d => { index = (index + d + set.length) % set.length; render(); };
 
-document.querySelectorAll('[data-gallery]').forEach(gallery => {
+// Photos are not clickable on this site (29 Nov): the full-size viewer is switched off.
+const VIEWER_ON = false;
+if (VIEWER_ON) document.querySelectorAll('[data-gallery]').forEach(gallery => {
   gallery.querySelectorAll('figure').forEach(fig => {
     fig.tabIndex = 0;
     fig.setAttribute('role', 'button');

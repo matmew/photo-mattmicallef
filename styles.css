@@ -1959,3 +1959,10 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .grad-mix-portraits .frame { border-radius: 8px; }
   #graduation .grad-mix + .story { display: none; }
 }
+
+/* Photos aren't clickable: normal cursor, no hover zoom */
+.photo, .frame, .tile, .hero-photo { cursor: default !important; }
+@media (hover: hover) {
+  .photo:hover img, .frame:hover img, .tile:hover img { transform: none !important; }
+  #athletics .photo:hover img[src*="athletics-tug-of-war"] { transform: scale(1.28) !important; }
+}
