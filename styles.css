@@ -2219,3 +2219,8 @@ h2 em, .statement-text em { color: var(--ink); }
 /* Headshots: all six as one matching set (the exception to three per section) */
 .people-row.is-square { grid-template-columns: repeat(3, 1fr) !important; }
 @media (min-width: 900px) { .people-row.is-square { grid-template-columns: repeat(6, 1fr) !important; } #headshots .people { max-width: none; } }
+
+/* Photos always fill their frame: no dark strip below */
+.frame, .photo { background: transparent; }
+.frame img, .grad-mix-portraits .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.grad-mix-portraits .frame { height: 100%; }
