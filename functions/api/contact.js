@@ -55,7 +55,10 @@ async function handle({ request, env }) {
   const school = clean(form.get('school'), LIMITS.school);
   const role = clean(form.get('role'), LIMITS.role);
   const phone = clean(form.get('phone'), LIMITS.phone);
-  const date = clean(form.get('date'), LIMITS.date);
+  const dateFrom = formatDate(clean(form.get('date'), LIMITS.date));
+  const dateTo = form.get('when') === 'Date range' ? formatDate(clean(form.get('date_to'), LIMITS.date)) : '';
+  const date = dateFrom && dateTo ? `${dateFrom} to ${dateTo}` : dateFrom;
+  const duration = ['Half day', 'Full day', 'Other'].includes(String(form.get('duration'))) ? String(form.get('duration')) : '';
   const services = form.getAll('services').map(v => String(v)).filter(v => SERVICES.includes(v));
   const honeypot = String(form.get('company') || '');
   const startedAt = Number(form.get('t') || 0);
@@ -83,7 +86,7 @@ async function handle({ request, env }) {
   const to = env.CONTACT_TO || 'hello@mattmicallef.com';
   const from = env.CONTACT_FROM || 'Matt Micallef Photography <website@mattmicallef.com>';
   const host = new URL(request.url).host;
-  const { subject, text, html } = buildEmail({ name, email, message, school, role, phone, date, services, host, when: melbourneTime() });
+  const { subject, text, html } = buildEmail({ name, email, message, school, role, phone, date, duration, services, host, when: melbourneTime() });
 
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -114,7 +117,7 @@ export function onRequest() {
 // ---------- The email you receive ----------
 // Email apps ignore most modern CSS, so this is table-based with inline styles and system fonts.
 // Colours match the site: paper #f3f1ec, ink #121211, blue #e8590c.
-function buildEmail({ name, email, message, school, role, phone, date, services, host, when }) {
+function buildEmail({ name, email, message, school, role, phone, date, duration, services, host, when }) {
   const firstName = name.split(' ')[0];
   const subject = `New enquiry: ${school}${services.length ? ' · ' + services.join(', ') : ''}`;
   const details = [
@@ -122,7 +125,8 @@ function buildEmail({ name, email, message, school, role, phone, date, services,
     ['Role', role],
     ['Phone', phone],
     ['Needs', services.join(', ')],
-    ['When', date],
+    ['Date', date],
+    ['Length', duration],
   ].filter(([, v]) => v);
   const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Re: your photography enquiry')}`;
   const preview = message.replace(/\s+/g, ' ').slice(0, 110);
@@ -176,6 +180,14 @@ function buildEmail({ name, email, message, school, role, phone, date, services,
 </body></html>`;
 
   return { subject, text, html };
+}
+
+// "2027-03-14" from the date picker -> "Sun 14 Mar 2027"; anything else passes through as typed
+function formatDate(value) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!m) return value;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 }
 
 function melbourneTime() {

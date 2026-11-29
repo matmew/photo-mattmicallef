@@ -1835,3 +1835,17 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 /* Header "Book a shoot": the pure site orange with white text */
 .header-cta { background: var(--accent); color: #fff; font-weight: 600; }
 @media (hover: hover) { .header-cta:hover { background: var(--ink); color: #fff; } }
+
+/* Preferred date: the browser's own calendar picker, styled to sit with the other fields on the dark band */
+.enquire { color-scheme: dark; }   /* dark calendar popup and a light calendar icon */
+.field-date input { max-width: 22rem; cursor: pointer; }
+.field-date input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .8; }
+.field-date input:invalid:not(:focus) { color: var(--muted); }
+.date-row { display: grid; gap: 1.25rem var(--gutter); margin-top: 1.25rem; }
+.date-row .field-date input { max-width: none; }
+@media (min-width: 600px) { .date-row { grid-template-columns: 1fr 1fr; } }
+.date-to[hidden] { display: none; }
+.chip input[type="radio"]:checked + span::before { content: "●"; font-size: .7rem; }
+/* Pick-one options show a circle (empty, then filled) rather than the "+" of pick-many options */
+.chip input[type="radio"] + span::before { content: "○"; font-size: .8rem; }
+.chip input[type="radio"]:checked + span::before { content: "●"; font-size: .8rem; color: var(--on-accent); }

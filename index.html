@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=224">
+  <link rel="stylesheet" href="styles.css?v=226">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -267,9 +267,35 @@
               <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
             </div>
           </div>
+          <!-- When: a single day or a range (script.js shows the To date for a range), then how long -->
+          <fieldset class="field choices when">
+            <legend>When <span class="opt">optional</span></legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="when" value="Single day" checked><span>Single day</span></label>
+              <label class="chip"><input type="radio" name="when" value="Date range"><span>Date range</span></label>
+            </div>
+            <div class="date-row">
+              <div class="field field-date">
+                <label for="cf-date" class="date-from-label">Date</label>
+                <input id="cf-date" name="date" type="date">
+              </div>
+              <div class="field field-date date-to" hidden>
+                <label for="cf-date-to">To</label>
+                <input id="cf-date-to" name="date_to" type="date">
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="field choices">
+            <legend>How long <span class="opt">optional</span></legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="duration" value="Half day"><span>Half day</span></label>
+              <label class="chip"><input type="radio" name="duration" value="Full day"><span>Full day</span></label>
+              <label class="chip"><input type="radio" name="duration" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="cf-message">The details</label>
-            <textarea id="cf-message" name="message" rows="4" maxlength="5000" placeholder="What’s on, when, and roughly how many people." required></textarea>
+            <textarea id="cf-message" name="message" rows="4" maxlength="5000" placeholder="What’s on, roughly how many people, and any other dates or times." required></textarea>
             <p class="field-error" id="cf-message-error" hidden></p>
           </div>
 
@@ -312,6 +338,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=105"></script>
+  <script src="script.js?v=107"></script>
 </body>
 </html>

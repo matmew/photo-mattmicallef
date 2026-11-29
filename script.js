@@ -743,3 +743,23 @@ document.querySelectorAll('[data-service]').forEach(link => link.addEventListene
   const box = document.querySelector(`.chip input[value="${link.dataset.service}"]`);
   if (box) box.checked = true;
 }));
+
+// ---------- When: single day or a range. No dates in the past; the To date can't be before the From date ----------
+const dateInput = document.getElementById('cf-date');
+const dateTo = document.getElementById('cf-date-to');
+if (dateInput && dateTo) {
+  const d = new Date();
+  const today = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  dateInput.min = today; dateTo.min = today;
+  const toField = dateTo.closest('.date-to');
+  const fromLabel = document.querySelector('.date-from-label');
+  const sync = () => {
+    const range = document.querySelector('input[name="when"]:checked')?.value === 'Date range';
+    toField.hidden = !range;
+    fromLabel.textContent = range ? 'From' : 'Date';
+    if (!range) dateTo.value = '';
+  };
+  document.querySelectorAll('input[name="when"]').forEach(r => r.addEventListener('change', sync));
+  dateInput.addEventListener('change', () => { dateTo.min = dateInput.value || today; if (dateTo.value && dateTo.value < dateInput.value) dateTo.value = ''; });
+  sync();
+}
