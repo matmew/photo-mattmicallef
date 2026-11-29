@@ -2124,3 +2124,7 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .cover-media { background: var(--paper); }
 .cover-media img { mix-blend-mode: multiply; opacity: .5; filter: grayscale(1) contrast(1.05) brightness(1.08); }
 .cover-media::after { display: block; content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; opacity: .12; pointer-events: none; }
+/* Cover photo: a paper gradient rising from the bottom-left corner, blending the photo into the page */
+.cover-media::before { display: block; content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top right, rgba(243,241,236,.95) 0%, rgba(243,241,236,.55) 28%, rgba(243,241,236,0) 58%); }
+.cover-media::after { opacity: .22; }   /* a little more orange warmth to tie the photo to the headline and button */
