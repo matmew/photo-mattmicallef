@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=212">
+  <link rel="stylesheet" href="styles.css?v=213">
   <!-- Hold the page until the web fonts are in, so text doesn't paint in a fallback font and then jump.
        Never waits more than 1.5 s, even if the fonts or script.js fail. -->
   <script>
@@ -36,7 +36,7 @@
 
   <!--
     One page for schools: photos first, one action everywhere ("Book a shoot" → the enquiry form at #enquire).
-    Order: hero photos → events → sports → photo band → graduation → graduation portraits → professional headshots → enquiry form.
+    Order: hero photos → events → sports → photo band → graduation (portraits and the night together) → professional headshots → enquiry form.
     Layout zones (.zone-text / .zone-visual) and bands (.band-dark / .band-accent) work as before: see styles.css.
   -->
 
@@ -51,9 +51,8 @@
       <a href="#events"><span class="nav-num">01</span>Events</a>
       <a href="#sports"><span class="nav-num">02</span>Sports</a>
       <a href="#graduation"><span class="nav-num">03</span>Graduation</a>
-      <a href="#portraits"><span class="nav-num">04</span>Portraits</a>
-      <a href="#headshots"><span class="nav-num">05</span>Headshots</a>
-      <a href="#enquire"><span class="nav-num">06</span>Enquire</a>
+      <a href="#headshots"><span class="nav-num">04</span>Headshots</a>
+      <a href="#enquire"><span class="nav-num">05</span>Enquire</a>
     </nav>
   </header>
 
@@ -134,44 +133,56 @@
       </div>
     </section>
 
-    <!-- ================= 03 GRADUATION ================= -->
+    <!-- ================= 03 GRADUATION: portraits and the night together ================= -->
     <section id="graduation" class="work">
       <div class="zone-text section-head">
         <div class="zone-label"><p class="section-num">03</p></div>
         <div class="zone-body">
           <h2>Graduation</h2>
-          <p class="section-intro">The ceremony, the dinner and the walk across the stage. A night they’ll want to look back on.</p>
+          <p class="section-intro">Foundation, Year 6, Year 12 or any milestone worth marking. The portraits and the night, covered by one photographer.</p>
+        </div>
+      </div>
+      <div class="zone-text">
+        <div class="zone-label"></div>
+        <ul class="zone-body wide covered-list">
+          <li>
+            <h3>Portraits</h3>
+            <p>Every graduate photographed one by one in cap and gown, consistent from the first student to the last.</p>
+          </li>
+          <li>
+            <h3>The ceremony</h3>
+            <p>The walk across the stage, the speeches, and the families watching.</p>
+          </li>
+          <li>
+            <h3>The celebration</h3>
+            <p>The dinner, the laughs and the moments they’ll want to look back on.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="story grad-story" data-gallery>
+        <div class="zone-visual story-lead"><figure class="photo story-wide"><img src="images/photo/events/event-085.jpg" srcset="images/photo/events/480/event-085.jpg 480w, images/photo/events/960/event-085.jpg 960w, images/photo/events/event-085.jpg 1600w" sizes="(min-width: 900px) 62vw, 100vw" alt="Two graduates in caps and stoles laughing together" width="1600" height="1066" loading="lazy"></figure></div>
+      </div>
+      <div class="zone-visual people grad-portraits">
+        <div class="people-row" data-gallery data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II">
+          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100"><img src="images/photo/portrait-11.jpg" alt="Graduate with curly hair and a short beard, cap and maroon stole, smiling, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-01.jpg" alt="Graduate in grey hijab and maroon stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-04.jpg" alt="Graduate in cap and maroon stole with a calm, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-06.jpg" alt="Graduate with curly hair, cap and maroon stole, smiling slightly" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-03.jpg" alt="Graduate in grey hijab and maroon stole smiling warmly" width="1600" height="2000" loading="lazy"></figure><figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100"><img src="images/photo/portrait-12.jpg" alt="Graduate in cap and maroon stole with a steady, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure>
         </div>
       </div>
       <div class="story" data-gallery>
-        <div class="zone-visual story-lead"><figure class="photo story-wide"><img src="images/photo/events/event-085.jpg" srcset="images/photo/events/480/event-085.jpg 480w, images/photo/events/960/event-085.jpg 960w, images/photo/events/event-085.jpg 1600w" sizes="(min-width: 900px) 62vw, 100vw" alt="Two graduates in caps and stoles laughing together" width="1600" height="1066" loading="lazy"></figure></div>
         <div class="zone-visual story-pair is-mixed">
           <figure class="photo"><img src="images/photo/events/event-087-c.jpg" srcset="images/photo/events/480/event-087-c.jpg 480w, images/photo/events/960/event-087-c.jpg 960w, images/photo/events/event-087-c.jpg 1091w" sizes="(min-width: 900px) 46vw, 100vw" alt="Graduate in a black gown walking down a red carpet" width="1091" height="1364" loading="lazy"></figure>
           <figure class="photo"><img src="images/photo/events/event-052-c.jpg" srcset="images/photo/events/480/event-052-c.jpg 480w, images/photo/events/960/event-052-c.jpg 960w, images/photo/events/event-052-c.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" alt="Year 12 boys writing in a book beside a 2026 sign" width="1600" height="1066" loading="lazy"></figure>
         </div>
       </div>
-    </section>
-
-    <!-- ================= 04 GRADUATION PORTRAITS ================= -->
-    <section id="portraits" class="work">
-      <div class="zone-text section-head">
-        <div class="zone-label"><p class="section-num">04</p></div>
-        <div class="zone-body">
-          <h2>Graduation portraits</h2>
-          <p class="section-intro">Foundation, Year 6, Year 12 or any milestone worth marking. Every graduate photographed one by one in cap and gown, consistent from the first student to the last.</p>
-        </div>
-      </div>
-      <div class="zone-visual people">
-        <div class="people-row" data-gallery data-exif="f/7.1 | 1/160 | ISO 100" data-lighting="2 × Godox AD100 Pro II">
-          <figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100"><img src="images/photo/portrait-11.jpg" alt="Graduate with curly hair and a short beard, cap and maroon stole, smiling, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-01.jpg" alt="Graduate in grey hijab and maroon stole with a bright smile, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-04.jpg" alt="Graduate in cap and maroon stole with a calm, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-06.jpg" alt="Graduate with curly hair, cap and maroon stole, smiling slightly" width="1600" height="2000" loading="lazy"></figure><figure class="frame"><img src="images/photo/portrait-03.jpg" alt="Graduate in grey hijab and maroon stole smiling warmly" width="1600" height="2000" loading="lazy"></figure><figure class="frame" data-exif="f/7.1 | 1/80 | ISO 100"><img src="images/photo/portrait-12.jpg" alt="Graduate in cap and maroon stole with a steady, direct gaze, holding a diploma tube" width="1600" height="2000" loading="lazy"></figure>
-        </div>
+      <div class="zone-visual section-cta">
+        <a href="#enquire" class="btn" data-service="Graduation">Book your graduation <span aria-hidden="true">→</span></a>
+        <button type="button" class="btn btn-ghost" data-call>Call us</button>
       </div>
     </section>
 
-    <!-- ================= 05 PROFESSIONAL HEADSHOTS ================= -->
+    <!-- ================= 04 PROFESSIONAL HEADSHOTS ================= -->
     <section id="headshots" class="work">
       <div class="zone-text section-head">
-        <div class="zone-label"><p class="section-num">05</p></div>
+        <div class="zone-label"><p class="section-num">04</p></div>
         <div class="zone-body">
           <h2>Professional headshots</h2>
           <p class="section-intro">Staff and leadership headshots on a studio set at your school, lit the same way for every person.</p>
@@ -206,8 +217,9 @@
             <legend>What do you need?</legend>
             <div class="chip-row">
               <label class="chip"><input type="checkbox" name="services" value="Event"><span>Event</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Sports"><span>Sports</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="Graduation"><span>Graduation</span></label>
               <label class="chip"><input type="checkbox" name="services" value="Headshots"><span>Headshots</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="Student portraits"><span>Student portraits</span></label>
               <label class="chip"><input type="checkbox" name="services" value="Large group"><span>Large group</span></label>
               <label class="chip"><input type="checkbox" name="services" value="Something else"><span>Something else</span></label>
             </div>
@@ -281,6 +293,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=102"></script>
+  <script src="script.js?v=103"></script>
 </body>
 </html>

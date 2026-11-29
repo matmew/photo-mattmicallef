@@ -737,3 +737,9 @@ if (callBtns.length) {
     location.href = 'tel:' + phone.tel;
   }));
 }
+
+// ---------- Buttons that start an enquiry for one service: tick it on the form ----------
+document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+  const box = document.querySelector(`.chip input[value="${link.dataset.service}"]`);
+  if (box) box.checked = true;
+}));

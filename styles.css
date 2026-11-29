@@ -1690,3 +1690,18 @@ body { transition: opacity 1s ease; }
   .photo-band::after { display: block; top: auto; height: 60%; background: linear-gradient(to top, rgba(18,18,17,.85), rgba(18,18,17,0)); z-index: 0; }
   .photo-band-inner { z-index: 1; }
 }
+
+/* ---------- Graduation: what's covered, then photos, then its own booking button ---------- */
+.covered-list { list-style: none; margin: 0 0 3rem; padding: 0; display: grid; gap: 1.5rem var(--gutter); counter-reset: cov; }
+.covered-list li { border-top: 1px solid var(--line); padding-top: 1rem; counter-increment: cov; }
+.covered-list h3 { font-family: var(--heading); font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: .45rem; }
+.covered-list h3::before { content: counter(cov, decimal-leading-zero); display: block; margin-bottom: .55rem; font-family: var(--sans); font-size: .75rem; letter-spacing: .04em; color: var(--accent); }
+.covered-list p { margin: 0; color: var(--soft); font-size: .98rem; }
+.grad-portraits { margin-block: var(--gap); }
+.section-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2.5rem; }
+@media (min-width: 900px) {
+  .covered-list { grid-template-columns: repeat(3, 1fr); margin-bottom: 4.5rem; }
+  .covered-list h3 { font-size: 1.5rem; }
+  .grad-portraits { margin-block: calc(var(--gap) * 4); }
+  .section-cta { margin-top: 3.5rem; }
+}
