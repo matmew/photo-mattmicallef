@@ -1942,3 +1942,20 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .about-lede { font-size: 1.3rem; }
 }
 @media (min-width: 900px) { .about-grid.no-photo { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   PHONES (under 900px): each photo section = one large photo, then four small squares in one row.
+   The wrappers (.trio, .story-pair) step aside so all five photos share one 4-column grid.
+   ========================================================= */
+@media (max-width: 899px) {
+  .story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-inline: var(--pad); }
+  .story > .zone-visual { display: contents; }
+  .story .photo { grid-column: span 1; margin: 0; border-radius: 8px; }
+  .story .trio-main { grid-column: 1 / -1; border-radius: var(--radius); }
+  .story .photo:not(.trio-main) img { aspect-ratio: 1 / 1 !important; height: 100% !important; width: 100%; object-fit: cover; }
+  .story .trio + .story-pair, .story > .zone-visual + .zone-visual { margin-top: 0; }
+  /* Graduation: the dinner photo large, the four portraits in a row; the extra pair waits for bigger screens */
+  .grad-mix { padding-inline: var(--pad); }
+  .grad-mix-portraits .frame { border-radius: 8px; }
+  #graduation .grad-mix + .story { display: none; }
+}
