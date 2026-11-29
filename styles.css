@@ -2008,3 +2008,4 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .hero-title .hero-em-i { font-style: normal; font-weight: 600; letter-spacing: -0.045em; }
 .hero-title .hero-em-i { font-weight: 400; letter-spacing: -0.04em; }   /* lighter orange line under the semibold first line */
 .hero-title { line-height: 1.12; }   /* a little more air between the two headline lines */
+.about-lede + .about-lede { margin-top: 1rem; }
