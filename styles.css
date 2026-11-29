@@ -2087,3 +2087,5 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 .intro-cover .hero-sub { font-weight: 500; max-width: 30ch; }
 .cover-media img { object-position: 62% 30%; }   /* keep the kids' faces in view above the headline */
 @media (max-width: 899px) { .cover-media img { object-position: 64% 20%; } }
+/* Cover, calmer: the photo is a faint texture under the orange */
+.cover-media img { opacity: .2; filter: grayscale(1) contrast(1) brightness(1.15); }
