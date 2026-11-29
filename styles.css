@@ -2177,3 +2177,24 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
 h2 em, .statement-text em { color: var(--ink); }
 .covered-list li { border-top: 0; padding-top: 0; }
 .covered-list h3 { color: var(--accent); }
+
+/* =========================================================
+   THREE PHOTOS PER SECTION (29 Nov)
+   ========================================================= */
+/* Graduation: the dinner photo (3:2) beside two portraits (4:5) side by side, all one height.
+   Portrait width w, dinner width 1.875w. */
+.grad-mix-portraits { grid-template-columns: 1fr 1fr !important; }
+@media (min-width: 900px) {
+  .grad-mix { grid-template-columns: 1.875fr 2fr !important; }
+}
+/* Headshots: three across */
+.people-row.is-square { grid-template-columns: repeat(3, 1fr) !important; }
+@media (min-width: 900px) { #headshots .people { max-width: 62%; margin-left: 0; } }
+/* Phones: one large photo, then the other two side by side */
+@media (max-width: 899px) {
+  .story .photo:not(.trio-main) { grid-column: span 2; }
+}
+#early-learning { padding-top: 5rem; }
+@media (min-width: 900px) { #early-learning { padding-top: 7rem; } }
+.trio .photo img { object-fit: cover; }
+.enquire h2 em, .enquire-intro h2 em, .enquire-title em { color: var(--ink); }
