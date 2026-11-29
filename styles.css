@@ -2162,3 +2162,8 @@ a:focus-visible, button:focus-visible, .photo:focus-visible, .frame:focus-visibl
   .scroll-cue { grid-column: auto; grid-row: auto; padding-left: 0; margin: 3rem 0 0; }
   .cover-media img { object-position: 35% 40%; }
 }
+
+/* Who the photos are for: heading all black, no rules, orange subheadings */
+.statement-text em { color: var(--ink); }
+.statement-list li { border-top: 0; padding-top: 0; }
+.statement-list h3 { color: var(--accent); }
