@@ -2216,3 +2216,6 @@ h2 em, .statement-text em { color: var(--ink); }
   #headshots .frame:hover img[src*="headshot-01"], #headshots .frame:hover img[src*="headshot-08"] { transform: scale(1.11) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .photo img, .frame img { transition: none; } }
+/* Headshots: all six as one matching set (the exception to three per section) */
+.people-row.is-square { grid-template-columns: repeat(3, 1fr) !important; }
+@media (min-width: 900px) { .people-row.is-square { grid-template-columns: repeat(6, 1fr) !important; } #headshots .people { max-width: none; } }
