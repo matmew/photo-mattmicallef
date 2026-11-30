@@ -2262,3 +2262,6 @@ h2 {
   .site-nav a:hover { color: var(--ink); }
   .site-nav a:hover::after { transform: scaleX(1); }
 }
+#early-learning img[src*="event-18-tall"] { object-position: 50% 40%; }
+#early-learning img[src*="early-face-paint"] { object-position: 45% 50%; }
+#early-learning img[src*="event-18-tall"] { object-position: 50% 62%; }
