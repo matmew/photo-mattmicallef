@@ -2269,4 +2269,4 @@ h2 {
 @media (min-width: 900px) { .cover-media img { object-position: 50% 30%; } }
 .cover-media img { object-position: 50% 35%; }
 @media (min-width: 900px) { .cover-media img { object-position: 35% 40%; } }
-#early-learning img[src*="early-headphones"] { object-position: 40% 50%; }
+#early-learning img[src*="early-headphones"] { object-position: 50% 50%; }
